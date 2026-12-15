@@ -300,11 +300,18 @@
       flex-direction: column;
       gap: 8px;
     }
-    .clue-input-word {
+    .clue-input-label {
       font-family: var(--mono);
+      font-size: 12px;
       font-weight: 700;
+      color: var(--team1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .clue-input-word {
       color: #f8fafc;
-      font-size: 14px;
+      font-size: 13px;
       letter-spacing: 0.03em;
     }
     .clue-select {
@@ -325,7 +332,39 @@
       border-color: var(--team1);
     }
 
-    /* Consolidated Digit / Word Picker for Guessing */
+    /* Clue Display Pills (when guessing) */
+    .clues-display-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .clues-display-row { grid-template-columns: 1fr; }
+    }
+
+    .clue-pill-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .clue-pill-box.t1 { border-color: var(--team1-border); }
+    .clue-pill-box.t2 { border-color: var(--team2-border); }
+    .clue-pill-idx {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+    .clue-pill-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+      word-break: break-word;
+    }
+
+    /* Digit / Word Picker for Guessing */
     .guess-picker-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -346,10 +385,10 @@
     }
     .guess-slot.t1 { border-color: var(--team1-border); }
     .guess-slot.t2 { border-color: var(--team2-border); }
-    .guess-slot-clue {
-      font-size: 16px;
-      font-weight: 700;
+    .guess-slot-title {
+      font-size: 15px;
       color: #f8fafc;
+      font-weight: 700;
       text-align: center;
       word-break: break-word;
     }
@@ -401,6 +440,83 @@
     .digit-btn:disabled {
       opacity: 0.28;
       cursor: not-allowed;
+    }
+
+    /* AI Suggestion Card */
+    .ai-suggestion {
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 10px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ai-suggestion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: #a5b4fc;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .ai-suggestion-code {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .ai-suggestion-reason {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Reveal Grid */
+    .reveal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .reveal-grid { grid-template-columns: 1fr; }
+    }
+    .reveal-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .reveal-card.t1 { border-color: var(--team1-border); }
+    .reveal-card.t2 { border-color: var(--team2-border); }
+    .reveal-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .badge-ok {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--green-soft);
+      color: #86efac;
+    }
+    .badge-fail {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--red-soft);
+      color: #fca5a5;
     }
 
     /* Game Over Banner */
@@ -468,6 +584,27 @@
     }
     .clue-table td:last-child { border-right: none; }
 
+    .sheet-code-word {
+      padding: 5px 6px;
+      margin-bottom: 6px;
+      border-radius: 5px;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.03em;
+      word-break: break-word;
+    }
+    .clue-table.t1 .sheet-code-word {
+      background: var(--team1-soft);
+      border: 1px solid var(--team1-border);
+      color: var(--team1);
+    }
+    .clue-table.t2 .sheet-code-word {
+      background: var(--team2-soft);
+      border: 1px solid var(--team2-border);
+      color: var(--team2);
+    }
     .history-clue-item {
       padding: 4px 6px;
       margin-bottom: 4px;
@@ -477,18 +614,11 @@
       font-size: 12px;
       word-break: break-word;
     }
-    .history-clue-item.secret-word {
-      font-weight: 700;
-    }
-    .clue-table.t1 .history-clue-item.secret-word {
-      border-color: var(--team1-border);
-      background: var(--team1-soft);
-      color: #f8fafc;
-    }
-    .clue-table.t2 .history-clue-item.secret-word {
-      border-color: var(--team2-border);
-      background: var(--team2-soft);
-      color: #f8fafc;
+    .history-round-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      flex-shrink: 0;
     }
 
     .round-log-list {
@@ -914,7 +1044,9 @@
         jsonFileInput: document.getElementById('jsonFileInput'),
         rulesBtn: document.getElementById('rulesBtn'),
         activeStage: document.getElementById('activeStage'),
+        t2SheetHead: document.getElementById('t2SheetHead'),
         t2SheetBody: document.getElementById('t2SheetBody'),
+        t1SheetHead: document.getElementById('t1SheetHead'),
         t1SheetBody: document.getElementById('t1SheetBody'),
         logCountPill: document.getElementById('logCountPill'),
         roundLogList: document.getElementById('roundLogList'),
@@ -1446,13 +1578,12 @@
         renderRoundLog();
       }
 
-      function renderDigitPickerHtml(prefix, clues, guessArr, showTeam1Words) {
-        const teamCls = prefix === 'decrypt' ? 't1' : 't2';
+      function renderDigitPickerHtml(prefix, guessArr, clues, teamClass, showTeam1Words) {
         return `
           <div class="guess-picker-grid">
             ${[0, 1, 2].map(slotIdx => `
-              <div class="guess-slot ${teamCls}">
-                <div class="guess-slot-clue">${escapeHtml(clues[slotIdx])}</div>
+              <div class="guess-slot ${teamClass}">
+                <span class="guess-slot-title">${escapeHtml(clues[slotIdx])}</span>
                 <div class="digit-btn-group ${showTeam1Words ? 'with-words' : ''}">
                   ${[1, 2, 3, 4].map(d => {
                     const isSelected = guessArr[slotIdx] === d;
@@ -1463,16 +1594,6 @@
                 </div>
               </div>
             `).join('')}
-          </div>
-        `;
-      }
-
-      function renderRoundSummaryHtml(r) {
-        return `
-          <div class="round-log-entry">
-            <div class="round-log-head">ROUND ${r.round}</div>
-            <div><strong style="color:var(--team1);">TEAM 1:</strong> ${r.t1Code} [${r.t1Clues.map(escapeHtml).join(', ')}] · Teammate Guess: ${r.t1DecryptGuess} ${r.t1Miscommunicated ? '❌' : '✅'} · Opponent Guess: ${r.t2InterceptGuess} ${r.t2Intercepted ? '✅' : '❌'}</div>
-            <div><strong style="color:var(--team2);">TEAM 2:</strong> ${r.t2Code} [${r.t2Clues.map(escapeHtml).join(', ')}] · Teammate Guess: ${r.t2DecryptGuess} ${r.t2Miscommunicated ? '❌' : '✅'} · Opponent Guess: ${r.t1InterceptGuess} ${r.t1Intercepted ? '✅' : '❌'}</div>
           </div>
         `;
       }
@@ -1492,7 +1613,9 @@
                 const available = slot.clues.filter(c => !c.used && !selectedElsewhere.has(c.word));
                 return `
                   <div class="clue-input-card">
-                    <div class="clue-input-word">${escapeHtml(slot.codeWord)}</div>
+                    <div class="clue-input-label">
+                      <span class="clue-input-word">${escapeHtml(slot.codeWord)}</span>
+                    </div>
                     <select class="clue-select" data-clue-slot="${i}">
                       <option value="">Select clue...</option>
                       ${available.map(c => `
@@ -1511,9 +1634,11 @@
           `;
         } else if (game.phase === 'INTERCEPT') {
           html += `
-            <h3 class="stage-heading">Guess Code</h3>
-            <p class="stage-desc">Pick the number (#1–#4) you think goes with each of Team 2's three clues.</p>
-            ${renderDigitPickerHtml('intercept', cur.t2Clues, uiState.humanInterceptGuess, false)}
+            <h3 class="stage-heading">
+              <span>Guess Code</span>
+              <span class="round-pill" style="color:var(--team2);">Team 2</span>
+            </h3>
+            ${renderDigitPickerHtml('intercept', uiState.humanInterceptGuess, cur.t2Clues, 't2', false)}
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
               <button id="useAiSuggestionBtn" class="btn" type="button">Use AI Suggestion (${cur.t1AiSuggestion})</button>
               <button id="submitInterceptBtn" class="btn btn-primary" type="button" ${uiState.humanInterceptGuess.some(x => x === null) ? 'disabled' : ''}>Submit Guess</button>
@@ -1521,9 +1646,11 @@
           `;
         } else if (game.phase === 'DECRYPT') {
           html += `
-            <h3 class="stage-heading">Decrypt Your Team's Code</h3>
-            <p class="stage-desc">Pick the word/number that goes with each of your AI teammate's three clues.</p>
-            ${renderDigitPickerHtml('decrypt', cur.t1Clues, uiState.humanDecryptGuess, true)}
+            <h3 class="stage-heading">
+              <span>Decrypt Your Team's Code</span>
+              <span class="round-pill" style="color:var(--team1);">Team 1</span>
+            </h3>
+            ${renderDigitPickerHtml('decrypt', uiState.humanDecryptGuess, cur.t1Clues, 't1', true)}
             <div style="display:flex; justify-content:flex-end;">
               <button id="submitDecryptBtn" class="btn btn-primary" type="button" ${uiState.humanDecryptGuess.some(x => x === null) ? 'disabled' : ''}>Submit Decryption</button>
             </div>
@@ -1543,7 +1670,7 @@
             `;
           }
 
-          html += renderRoundSummaryHtml(cur);
+          html += renderRoundLogEntry(cur);
 
           if (game.phase === 'REVEAL') {
             html += `
@@ -1559,26 +1686,31 @@
 
       function renderClueSheets() {
         const showT2Words = game.phase === 'GAME_OVER';
+        const headers = [1, 2, 3, 4].map(n => `<th>#${n}</th>`).join('');
 
+        el.t2SheetHead.innerHTML = headers;
         el.t2SheetBody.innerHTML = [1, 2, 3, 4].map(n => {
           const items = game.team2.history[n] || [];
-          const secretEntry = showT2Words
-            ? `<div class="history-clue-item secret-word">${escapeHtml(game.team2.words[n - 1])}</div>`
-            : '';
-          const clueEntries = items
-            .map(it => `<div class="history-clue-item">${escapeHtml(it.word)}</div>`)
-            .join('');
-          return `<td>${secretEntry}${clueEntries}</td>`;
+          const wordEntry = showT2Words ? `<div class="sheet-code-word">${escapeHtml(game.team2.words[n - 1])}</div>` : '';
+          return `<td>${wordEntry}${items.map(it => `<div class="history-clue-item">${escapeHtml(it.word)}</div>`).join('')}</td>`;
         }).join('');
 
+        el.t1SheetHead.innerHTML = headers;
         el.t1SheetBody.innerHTML = [1, 2, 3, 4].map(n => {
           const items = game.team1.history[n] || [];
-          const secretEntry = `<div class="history-clue-item secret-word">${escapeHtml(game.team1.words[n - 1])}</div>`;
-          const clueEntries = items
-            .map(it => `<div class="history-clue-item">${escapeHtml(it.word)}</div>`)
-            .join('');
-          return `<td>${secretEntry}${clueEntries}</td>`;
+          const wordEntry = `<div class="sheet-code-word">${escapeHtml(game.team1.words[n - 1])}</div>`;
+          return `<td>${wordEntry}${items.map(it => `<div class="history-clue-item">${escapeHtml(it.word)}</div>`).join('')}</td>`;
         }).join('');
+      }
+
+      function renderRoundLogEntry(r) {
+        return `
+          <div class="round-log-entry">
+            <div class="round-log-head">ROUND ${r.round}</div>
+            <div><strong style="color:var(--team1);">TEAM 1:</strong> ${r.t1Code} [${r.t1Clues.map(escapeHtml).join(', ')}] · Teammate Guess: ${r.t1DecryptGuess} ${r.t1Miscommunicated ? '❌' : '✅'} · Opponent Guess: ${r.t2InterceptGuess} ${r.t2Intercepted ? '✅' : '❌'}</div>
+            <div><strong style="color:var(--team2);">TEAM 2:</strong> ${r.t2Code} [${r.t2Clues.map(escapeHtml).join(', ')}] · Teammate Guess: ${r.t2DecryptGuess} ${r.t2Miscommunicated ? '❌' : '✅'} · Opponent Guess: ${r.t1InterceptGuess} ${r.t1Intercepted ? '✅' : '❌'}</div>
+          </div>
+        `;
       }
 
       function renderRoundLog() {
@@ -1587,7 +1719,7 @@
           el.roundLogList.innerHTML = '<div style="color:var(--text-dim); font-size:13px;">No completed rounds yet.</div>';
           return;
         }
-        el.roundLogList.innerHTML = game.logs.map(r => renderRoundSummaryHtml(r)).join('');
+        el.roundLogList.innerHTML = game.logs.map(renderRoundLogEntry).join('');
       }
 
       // ---------------------------------------------------------
