@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
-  <title>DECRYPTO // OpenRouter AI Edition</title>
+  <title>DECRYPTO // Array Logic Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -66,7 +66,7 @@
     }
 
     .topbar-inner {
-      max-width: 1280px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -214,21 +214,14 @@
       background: rgba(56, 189, 248, 0.28);
     }
 
-    /* Main Layout */
+    /* Main Layout: Active Console on top, Clue Sheets at bottom */
     .container {
-      max-width: 1280px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 16px;
-      display: grid;
-      grid-template-columns: 1.08fr 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 960px) {
-      .container {
-        grid-template-columns: 1fr;
-      }
     }
 
     .panel {
@@ -261,100 +254,11 @@
       padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-    }
-
-    /* API Key Banner */
-    .api-banner {
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fde68a;
-      border-radius: 10px;
-      padding: 11px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-    }
-    .api-banner.hidden { display: none; }
-
-    /* Secret Keywords Card */
-    .keywords-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    @media (max-width: 560px) {
-      .keywords-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .kw-slot {
-      background: var(--bg-card);
-      border: 1px solid var(--team1-border);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-      position: relative;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .kw-slot.highlighted {
-      border-color: var(--team1);
-      box-shadow: 0 0 0 1px var(--team1), 0 4px 14px rgba(56, 189, 248, 0.18);
-    }
-    .kw-num {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--team1);
-      margin-bottom: 3px;
-    }
-    .kw-word {
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      color: #f8fafc;
-      text-transform: uppercase;
-      word-break: break-word;
-    }
-    .kw-word.masked {
-      filter: blur(6px);
-      user-select: none;
-    }
-
-    /* Phase Stepper */
-    .phase-steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .phase-step {
-      padding: 7px 8px;
-      border-radius: 8px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-dim);
-      text-align: center;
-    }
-    .phase-step.active {
-      background: rgba(99, 102, 241, 0.16);
-      border-color: var(--accent);
-      color: #c7d2fe;
-    }
-    .phase-step.done {
-      background: var(--green-soft);
-      border-color: rgba(34, 197, 94, 0.35);
-      color: #86efac;
+      gap: 14px;
     }
 
     /* Active Stage Box */
     .stage-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -377,47 +281,13 @@
       color: var(--text-muted);
     }
 
-    /* Code Card Display */
-    .code-card-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .code-digit-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-width: 72px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--bg-input);
-      border: 1px solid var(--team1-border);
-    }
-    .code-digit-num {
-      font-family: var(--mono);
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--team1);
-      line-height: 1.1;
-    }
-    .code-digit-word {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      margin-top: 3px;
-    }
-
-    /* Clue Inputs */
+    /* Clue Select Dropdowns */
     .clue-inputs-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
       .clue-inputs-grid { grid-template-columns: 1fr; }
     }
 
@@ -425,32 +295,41 @@
       background: var(--bg-input);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
-      padding: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
     .clue-input-label {
       font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--team1);
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
-    .clue-input-card input {
+    .clue-input-word {
+      color: #f8fafc;
+      font-size: 13px;
+      letter-spacing: 0.03em;
+    }
+    .clue-select {
       width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1.5px solid var(--border-strong);
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
       color: #f8fafc;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
-      padding: 4px 2px;
       outline: none;
+      cursor: pointer;
     }
-    .clue-input-card input:focus {
-      border-bottom-color: var(--team1);
+    .clue-select:focus {
+      border-color: var(--team1);
     }
 
     /* Clue Display Pills (when guessing) */
@@ -459,7 +338,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
       .clues-display-row { grid-template-columns: 1fr; }
     }
 
@@ -485,11 +364,14 @@
       word-break: break-word;
     }
 
-    /* Digit Picker for Guessing */
+    /* Digit / Word Picker for Guessing */
     .guess-picker-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .guess-picker-grid { grid-template-columns: 1fr; }
     }
     .guess-slot {
       background: var(--bg-input);
@@ -502,7 +384,7 @@
       gap: 8px;
     }
     .guess-slot-title {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -512,16 +394,35 @@
       gap: 5px;
       width: 100%;
     }
+    .digit-btn-group.with-words {
+      grid-template-columns: repeat(2, 1fr);
+    }
     .digit-btn {
-      height: 36px;
+      min-height: 36px;
+      padding: 4px 6px;
       border-radius: 7px;
       border: 1px solid var(--border-strong);
       background: var(--bg-card);
       color: var(--text);
       font-family: var(--mono);
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       transition: all 0.12s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+    }
+    .digit-btn .btn-word-sub {
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .digit-btn.selected .btn-word-sub {
+      color: #e0e7ff;
     }
     .digit-btn:hover:not(:disabled) {
       background: var(--bg-hover);
@@ -568,49 +469,13 @@
       color: var(--text-muted);
     }
 
-    /* Spinner & Error */
-    .loading-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 10px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 13.5px;
-    }
-    .spinner {
-      width: 18px;
-      height: 18px;
-      border: 2.5px solid rgba(255, 255, 255, 0.15);
-      border-top-color: var(--team1);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-      flex-shrink: 0;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .error-box {
-      background: var(--red-soft);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fecaca;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
     /* Reveal Grid */
     .reveal-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .reveal-grid { grid-template-columns: 1fr; }
     }
     .reveal-card {
@@ -628,6 +493,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 13px;
     }
     .badge-ok {
@@ -677,11 +543,15 @@
       color: #f8fafc;
     }
 
-    /* Tracking Sheets (Right Column) */
-    .sheets-stack {
-      display: flex;
-      flex-direction: column;
+    /* Bottom Clue Sheets Grid */
+    .sheets-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .sheets-grid { grid-template-columns: 1fr; }
     }
 
     .clue-table {
@@ -697,6 +567,7 @@
       border-bottom: 1px solid var(--border-strong);
       text-align: left;
       background: rgba(255, 255, 255, 0.02);
+      word-break: break-word;
     }
     .clue-table.t1 th { color: var(--team1); }
     .clue-table.t2 th { color: var(--team2); }
@@ -705,6 +576,7 @@
       padding: 8px 6px;
       border-right: 1px solid var(--border);
       font-size: 13px;
+      min-height: 60px;
     }
     .clue-table td:last-child { border-right: none; }
 
@@ -714,7 +586,7 @@
       border-radius: 5px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      font-size: 12.5px;
+      font-size: 12px;
       word-break: break-word;
       display: flex;
       justify-content: space-between;
@@ -731,7 +603,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 260px;
+      max-height: 240px;
       overflow-y: auto;
     }
     .round-log-entry {
@@ -796,52 +668,6 @@
       justify-content: flex-end;
       gap: 8px;
       background: rgba(0, 0, 0, 0.15);
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .field label {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-    }
-    .field input, .field select {
-      width: 100%;
-      height: 38px;
-      padding: 0 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-input);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-    }
-    .field input:focus, .field select:focus {
-      border-color: var(--accent);
-    }
-    .input-row {
-      display: flex;
-      gap: 8px;
-    }
-    .input-row input { flex: 1; }
-
-    .log-pre {
-      margin: 0;
-      padding: 10px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      white-space: pre-wrap;
-      word-break: break-word;
-      color: #cbd5e1;
     }
 
     .toast {
@@ -909,73 +735,23 @@
 
       <div class="top-actions">
         <button id="newGameBtn" class="btn btn-team1" type="button">New Game</button>
+        <button id="loadJsonBtn" class="btn" type="button" title="Load a custom word_bank.json file">Load JSON</button>
+        <input id="jsonFileInput" type="file" accept=".json,application/json" style="display:none;" />
         <button id="rulesBtn" class="btn" type="button">Rules</button>
-        <button id="aiLogBtn" class="btn" type="button">AI Log</button>
-        <button id="settingsBtn" class="btn" type="button">Settings</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Left Column: Active Game Console -->
+    <!-- Top: Active Game Console -->
     <section class="panel">
-      <div class="panel-header">
-        <h2 class="panel-title">Mission Console</h2>
-        <span id="modelBadge" class="round-pill">z-ai/glm-5.3-flash</span>
-      </div>
       <div class="panel-body">
-        <div id="apiBanner" class="api-banner hidden">
-          <span>Add your OpenRouter API key to play against the language model.</span>
-          <button id="bannerSettingsBtn" class="btn btn-primary" type="button">Open Settings</button>
-        </div>
-
-        <!-- Team 1 Secret Keywords -->
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--team1);">
-              Your Secret Words (Team 1)
-            </span>
-            <button id="toggleMaskBtn" class="btn" style="height:26px; font-size:11.5px; padding:0 9px;" type="button">Hide Words</button>
-          </div>
-          <div id="team1KeywordsGrid" class="keywords-grid"></div>
-        </div>
-
-        <!-- Phase Stepper -->
-        <div class="phase-steps">
-          <div id="stepClue" class="phase-step">1. Clues</div>
-          <div id="stepIntercept" class="phase-step">2. Intercept</div>
-          <div id="stepDecrypt" class="phase-step">3. Decrypt</div>
-          <div id="stepReveal" class="phase-step">4. Reveal</div>
-        </div>
-
-        <!-- Dynamic Active Phase Stage -->
         <div id="activeStage" class="stage-box"></div>
       </div>
     </section>
 
-    <!-- Right Column: Clue Tracking Sheets & Round Log -->
-    <section class="sheets-stack">
-      <div class="panel">
-        <div class="panel-header">
-          <h2 class="panel-title" style="color:var(--team2);">Team 2 Clue Sheet (AI Opponents)</h2>
-          <span id="t2RevealStatus" class="round-pill">Words Hidden</span>
-        </div>
-        <div class="panel-body" style="padding:0;">
-          <table class="clue-table t2">
-            <thead>
-              <tr id="t2SheetHead">
-                <th>#1</th><th>#2</th><th>#3</th><th>#4</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr id="t2SheetBody">
-                <td></td><td></td><td></td><td></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
+    <!-- Bottom: Clue Sheets -->
+    <section class="sheets-grid">
       <div class="panel">
         <div class="panel-header">
           <h2 class="panel-title" style="color:var(--team1);">Team 1 Clue Sheet (Your Team)</h2>
@@ -999,57 +775,39 @@
 
       <div class="panel">
         <div class="panel-header">
-          <h2 class="panel-title">Round Log</h2>
-          <span id="logCountPill" class="round-pill">0 rounds</span>
+          <h2 class="panel-title" style="color:var(--team2);">Team 2 Clue Sheet (AI Opponents)</h2>
+          <span id="t2RevealStatus" class="round-pill">Words Hidden</span>
         </div>
-        <div class="panel-body">
-          <div id="roundLogList" class="round-log-list">
-            <div style="color:var(--text-dim); font-size:13px;">No completed rounds yet.</div>
-          </div>
+        <div class="panel-body" style="padding:0;">
+          <table class="clue-table t2">
+            <thead>
+              <tr id="t2SheetHead">
+                <th>#1</th><th>#2</th><th>#3</th><th>#4</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="t2SheetBody">
+                <td></td><td></td><td></td><td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom: Round Log -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">Round Log</h2>
+        <span id="logCountPill" class="round-pill">0 rounds</span>
+      </div>
+      <div class="panel-body">
+        <div id="roundLogList" class="round-log-list">
+          <div style="color:var(--text-dim); font-size:13px;">No completed rounds yet.</div>
         </div>
       </div>
     </section>
   </main>
-
-  <!-- Settings Modal -->
-  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="settingsTitle">OpenRouter &amp; Game Settings</h3>
-        <button id="closeSettingsBtn" class="btn" style="height:30px; padding:0 10px;" type="button">Close</button>
-      </div>
-      <div class="modal-body">
-        <div class="field">
-          <label for="apiKeyInput">OpenRouter API Key</label>
-          <div class="input-row">
-            <input id="apiKeyInput" type="password" placeholder="sk-or-v1-..." autocomplete="off" />
-            <button id="toggleKeyBtn" class="btn" type="button">Show</button>
-          </div>
-          <span style="font-size:12px; color:var(--text-muted);">Saved locally in your browser's localStorage.</span>
-        </div>
-
-        <div class="field">
-          <label for="modelInput">OpenRouter Model</label>
-          <input id="modelInput" type="text" placeholder="z-ai/glm-5.3-flash" />
-        </div>
-
-        <div class="field">
-          <label for="reasoningSelect">Reasoning Effort</label>
-          <select id="reasoningSelect">
-            <option value="low">Low (fast &amp; capable)</option>
-            <option value="none">Off</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
-            <option value="omit">Model Default (omit)</option>
-          </select>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button id="cancelSettingsBtn" class="btn" type="button">Cancel</button>
-        <button id="saveSettingsBtn" class="btn btn-primary" type="button">Save Settings</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Rules Modal -->
   <div id="rulesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
@@ -1060,9 +818,9 @@
       </div>
       <div class="modal-body" style="font-size:13.5px; color:var(--text-muted); gap:10px;">
         <p style="margin:0;"><strong style="color:#f8fafc;">Goal:</strong> Each team has 4 secret words numbered <strong>1–4</strong>. Win by collecting <strong>2 Interception tokens</strong> (guessing the opponent's 3-digit code) or if the opponent gets <strong>2 Miscommunication tokens</strong> (failing to guess their own code).</p>
-        <p style="margin:0;"><strong style="color:#f8fafc;">Odd Rounds (1, 3, 5, 7):</strong> You are Team 1's Encryptor. You see a 3-digit code (no repeated digits) and write 3 clues. Your AI teammate tries to decode your clues, while you try to intercept Team 2's clues (with an AI teammate suggestion).</p>
+        <p style="margin:0;"><strong style="color:#f8fafc;">Word Arrays:</strong> Each secret word is drawn from one of the first 3 synonyms in a 9-word array, leaving 8 clues (2 synonyms, 3 related, 3 general). Used clues are removed from your dropdowns as the game progresses.</p>
+        <p style="margin:0;"><strong style="color:#f8fafc;">Odd Rounds (1, 3, 5, 7):</strong> You are Team 1's Encryptor. Pick 3 clues from the dropdowns for your code. Your AI teammate decodes your clues, while you try to intercept Team 2's clues (with an AI coincidence suggestion).</p>
         <p style="margin:0;"><strong style="color:#f8fafc;">Even Rounds (2, 4, 6, 8):</strong> Your AI teammate is Team 1's Encryptor. You must decode your AI teammate's clues using your 4 secret words, AND try to intercept Team 2's clues.</p>
-        <p style="margin:0;"><strong style="color:#f8fafc;">Clue Rules:</strong> Clues must relate to the meaning of your secret word—never use the secret word itself, parts of it, spelling, or position numbers. After each round, all clues are logged under their true numbers (1–4), making future rounds harder to disguise!</p>
         <p style="margin:0;"><strong style="color:#f8fafc;">8-Round Limit &amp; Tiebreaker:</strong> If neither team wins by Round 8, net score (Interceptions minus Miscommunications) decides the winner.</p>
       </div>
       <div class="modal-footer">
@@ -1071,65 +829,166 @@
     </div>
   </div>
 
-  <!-- AI Log Modal -->
-  <div id="aiLogModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aiLogTitle">
-    <div class="modal" style="width:min(720px, 100%);">
-      <div class="modal-header">
-        <h3 id="aiLogTitle">AI Task Prompt &amp; Response Log</h3>
-        <button id="closeAiLogBtn" class="btn" style="height:30px; padding:0 10px;" type="button">Close</button>
-      </div>
-      <div id="aiLogBody" class="modal-body">
-        <div style="color:var(--text-dim); font-size:13px;">No AI requests made yet in this game.</div>
-      </div>
-      <div class="modal-footer">
-        <button id="okAiLogBtn" class="btn" type="button">Close</button>
-      </div>
-    </div>
-  </div>
-
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Embedded Word Bank JSON (matches word_bank.json) -->
+  <script id="wordBankData" type="application/json">
+[
+  ["OCEAN", "SEA", "BRINE", "WAVE", "TIDE", "KELP", "WATER", "NATURE", "BLUE"],
+  ["GLACIER", "ICEBERG", "FROST", "SNOW", "WINTER", "ARCTIC", "COLD", "WATER", "WHITE"],
+  ["VOLCANO", "LAVA", "MAGMA", "ERUPTION", "ASH", "CRATER", "FIRE", "HOT", "NATURE"],
+  ["CANYON", "GORGE", "VALLEY", "CLIFF", "RIVER", "ECHO", "STONE", "NATURE", "DEEP"],
+  ["DESERT", "DUNES", "WASTELAND", "SAND", "CACTUS", "OASIS", "HOT", "DRY", "NATURE"],
+  ["FOREST", "WOODS", "JUNGLE", "TREES", "LEAVES", "TRAIL", "GREEN", "PLANT", "NATURE"],
+  ["HURRICANE", "CYCLONE", "TYPHOON", "STORM", "WIND", "RAIN", "WEATHER", "FAST", "SKY"],
+  ["THUNDER", "LIGHTNING", "BOLT", "STORM", "OVERCAST", "FLASH", "WEATHER", "LOUD", "SKY"],
+  ["WATERFALL", "CASCADE", "CATARACT", "RIVER", "STREAM", "MIST", "WATER", "NATURE", "LOUD"],
+  ["TREMOR", "QUAKE", "SEISM", "FAULT", "SHOCK", "RUBBLE", "DANGER", "NATURE", "STONE"],
+  ["BLIZZARD", "SQUALL", "TEMPEST", "SNOW", "WIND", "ICE", "WEATHER", "COLD", "WHITE"],
+  ["RAINBOW", "SPECTRUM", "PRISM", "RAIN", "SUNLIGHT", "ARCH", "WEATHER", "COLOR", "SKY"],
+  ["SWAMP", "MARSH", "BOG", "MUD", "REEDS", "FROG", "WATER", "GREEN", "NATURE"],
+  ["ISLAND", "ATOLL", "ISLE", "BEACH", "PALM", "COAST", "WATER", "TRAVEL", "NATURE"],
+  ["MOUNTAIN", "PEAK", "SUMMIT", "RIDGE", "CLIMB", "ALPINE", "STONE", "TALL", "NATURE"],
+  ["TELESCOPE", "SPYGLASS", "OPTIC", "STARS", "PLANET", "LENS", "SPACE", "SCIENCE", "GLASS"],
+  ["ROCKET", "SHUTTLE", "MISSILE", "LAUNCH", "ASTRONAUT", "ORBIT", "SPACE", "FAST", "FIRE"],
+  ["COMET", "METEOR", "ASTEROID", "TAIL", "ORBIT", "CRATER", "SPACE", "FAST", "LIGHT"],
+  ["ECLIPSE", "UMBRA", "OCCULTATION", "MOON", "SUN", "DARKNESS", "SPACE", "NIGHT", "DARK"],
+  ["GALAXY", "NEBULA", "COSMOS", "STARS", "SPIRAL", "DUST", "SPACE", "SCIENCE", "NIGHT"],
+  ["SATELLITE", "PROBE", "ORBITER", "TELEMETRY", "DISH", "ANTENNA", "SPACE", "METAL", "SCIENCE"],
+  ["CLOCK", "WATCH", "TIMEPIECE", "HOUR", "MINUTE", "PENDULUM", "TIME", "METAL", "ROUND"],
+  ["CALENDAR", "ALMANAC", "SCHEDULE", "DATE", "MONTH", "YEAR", "TIME", "PAPER", "WORK"],
+  ["HOURGLASS", "CHRONOMETER", "TIMER", "SAND", "GRANULE", "FLIP", "TIME", "GLASS", "OLD"],
+  ["SUNRISE", "DAWN", "DAYBREAK", "MORNING", "HORIZON", "ROOSTER", "TIME", "LIGHT", "SKY"],
+  ["SUNSET", "DUSK", "TWILIGHT", "EVENING", "HORIZON", "GLOW", "TIME", "NIGHT", "RED"],
+  ["SHADOW", "SILHOUETTE", "SHADE", "DARK", "SUNLIGHT", "OUTLINE", "NIGHT", "BLACK", "LIGHT"],
+  ["AURORA", "RADIANCE", "LUMINESCENCE", "POLE", "SOLAR", "GLIMMER", "WEATHER", "COLOR", "NIGHT"],
+  ["BEACON", "SIGNAL", "FLARE", "CRESCENT", "TIDE", "HARBOR", "NIGHT", "LIGHT", "WHITE"],
+  ["CLOUD", "CUMULUS", "NIMBUS", "RAIN", "FLUFFY", "DRIFT", "WEATHER", "SKY", "WHITE"],
+  ["COMPASS", "LODESTONE", "WAYFINDER", "NORTH", "MAP", "NEEDLE", "TOOL", "TRAVEL", "METAL"],
+  ["MIRROR", "REFLECTOR", "GLASSWARE", "FRAME", "IMAGE", "VANITY", "HOME", "GLASS", "SHINY"],
+  ["LATCH", "PADLOCK", "DEADBOLT", "DOOR", "KEY", "VAULT", "HOME", "METAL", "SECRET"],
+  ["CAMERA", "SNAPSHOT", "POLAROID", "SHUTTER", "FLASH", "FILM", "TOOL", "GLASS", "ART"],
+  ["UMBRELLA", "PARASOL", "CANOPY", "RAIN", "HANDLE", "PUDDLE", "WEATHER", "WATER", "CLOTHING"],
+  ["CANDLE", "TAPER", "SCONCE", "FLAME", "WICK", "LANTERN", "FIRE", "LIGHT", "HOME"],
+  ["FLASHLIGHT", "TORCH", "SEARCHLIGHT", "CELL", "BULB", "CAMPING", "TOOL", "LIGHT", "NIGHT"],
+  ["HAMMER", "MALLET", "SLEDGE", "NAIL", "CARPENTER", "POUND", "TOOL", "METAL", "WOOD"],
+  ["SCISSORS", "SHEARS", "CLIPPERS", "EDGE", "PAPER", "CUT", "TOOL", "METAL", "SHARP"],
+  ["LADDER", "STAIRCASE", "SCAFFOLD", "CLIMB", "ROOF", "HEIGHT", "TOOL", "WOOD", "TALL"],
+  ["ANCHOR", "MOORING", "GRAPNEL", "SHIP", "CHAIN", "HARBOR", "WATER", "METAL", "HEAVY"],
+  ["MAGNET", "ATTRACTOR", "POLARITY", "POLE", "IRON", "CLING", "SCIENCE", "METAL", "TOOL"],
+  ["MICROSCOPE", "MAGNIFIER", "LOUPE", "CELL", "SLIDE", "LAB", "SCIENCE", "GLASS", "SMALL"],
+  ["FURNACE", "KILN", "BOILER", "HEAT", "DEGREE", "EMBER", "SCIENCE", "FIRE", "METAL"],
+  ["GENERATOR", "DYNAMO", "TURBINE", "CHARGE", "VOLT", "POWER", "SCIENCE", "METAL", "ROUND"],
+  ["TANDEM", "TRICYCLE", "VELOCIPEDE", "PEDAL", "HANDLEBAR", "BELL", "TRAVEL", "FAST", "ROUND"],
+  ["TRAIN", "LOCOMOTIVE", "RAILWAY", "TRACK", "CABOOSE", "STATION", "TRAVEL", "FAST", "METAL"],
+  ["SUBMARINE", "VESSEL", "SUBMERSIBLE", "TORPEDO", "PERISCOPE", "DIVE", "WATER", "METAL", "DEEP"],
+  ["BALLOON", "BLIMP", "DIRIGIBLE", "HELIUM", "FLOAT", "STRING", "TRAVEL", "SKY", "ROUND"],
+  ["SAILBOAT", "YACHT", "SCHOONER", "MAST", "WIND", "HARBOR", "WATER", "TRAVEL", "WOOD"],
+  ["AIRPLANE", "JET", "AIRCRAFT", "WING", "PILOT", "RUNWAY", "TRAVEL", "SKY", "FAST"],
+  ["HELICOPTER", "CHOPPER", "GYROCOPTER", "ROTOR", "HOVER", "PAD", "TRAVEL", "SKY", "LOUD"],
+  ["BRIDGE", "VIADUCT", "OVERPASS", "SPAN", "ARCH", "RIVER", "TRAVEL", "STONE", "BUILDING"],
+  ["TOWER", "SPIRE", "BELFRY", "COAST", "LIGHT", "FOGHORN", "WATER", "TALL", "BUILDING"],
+  ["PASSPORT", "VISA", "CREDENTIAL", "BORDER", "STAMP", "AIRPORT", "TRAVEL", "PAPER", "SECRET"],
+  ["SUITCASE", "LUGGAGE", "VALISE", "PACK", "STRAP", "AIRPORT", "TRAVEL", "CLOTHING", "HOME"],
+  ["GLIDER", "SAILPLANE", "PARASAIL", "SKYDIVING", "CORD", "FALL", "TRAVEL", "SKY", "DANGER"],
+  ["GONDOLA", "BARGE", "CANOE", "PADDLE", "CANAL", "RIVER", "WATER", "WOOD", "TRAVEL"],
+  ["CARRIAGE", "CHARIOT", "WAGON", "WHEEL", "HORSE", "COACH", "TRAVEL", "WOOD", "OLD"],
+  ["TRACTOR", "HARVESTER", "THRESHER", "FARM", "FIELD", "TIRE", "TOOL", "WORK", "METAL"],
+  ["GUITAR", "LUTE", "BANJO", "STRINGS", "CHORD", "ACOUSTIC", "MUSIC", "WOOD", "LOUD"],
+  ["DRUM", "SNARE", "TIMPANI", "BEAT", "RHYTHM", "STICKS", "MUSIC", "LOUD", "ROUND"],
+  ["PIANO", "HARPSICHORD", "CLAVICHORD", "IVORY", "BENCH", "CHORD", "MUSIC", "WOOD", "BLACK"],
+  ["VIOLIN", "FIDDLE", "VIOLA", "BOW", "STRINGS", "ORCHESTRA", "MUSIC", "WOOD", "ART"],
+  ["TRUMPET", "BUGLE", "CORNET", "BRASS", "HORN", "JAZZ", "MUSIC", "METAL", "LOUD"],
+  ["BOOK", "NOVEL", "TOME", "PAGES", "CHAPTER", "SHELF", "PAPER", "ART", "QUIET"],
+  ["PAINTING", "CANVAS", "PORTRAIT", "BRUSH", "EASEL", "FRAME", "ART", "COLOR", "HOME"],
+  ["SCULPTURE", "STATUE", "BUST", "CHISEL", "MARBLE", "PLINTH", "ART", "STONE", "WHITE"],
+  ["TAPESTRY", "QUILT", "MOSAIC", "PATTERN", "WEAVE", "LOOM", "ART", "COLOR", "HOME"],
+  ["TOURNAMENT", "CHAMPIONSHIP", "CONTEST", "PAWN", "KING", "ROOK", "GAME", "BLACK", "WHITE"],
+  ["DICE", "CUBES", "TILES", "ROLL", "DOTS", "LUCK", "GAME", "WHITE", "SMALL"],
+  ["PUZZLE", "JIGSAW", "RIDDLE", "PIECE", "SOLVE", "BOX", "GAME", "PAPER", "QUIET"],
+  ["GAMBLE", "WAGER", "BET", "CARDS", "CASINO", "LUCK", "GAME", "RICH", "MONEY"],
+  ["THEATER", "PLAYHOUSE", "AUDITORIUM", "CURTAIN", "ACTOR", "DRAMA", "ART", "BUILDING", "NIGHT"],
+  ["CARNIVAL", "CIRCUS", "FAIRGROUND", "CLOWN", "FERRIS", "ACROBAT", "GAME", "PARTY", "COLOR"],
+  ["HAWK", "FALCON", "KESTREL", "TALONS", "TREE", "PERCH", "ANIMAL", "SKY", "FLY"],
+  ["PENGUIN", "PUFFIN", "ALBATROSS", "TUXEDO", "ICE", "FLIPPER", "ANIMAL", "COLD", "BLACK"],
+  ["SHARK", "BARRACUDA", "ORCA", "FIN", "TEETH", "REEF", "ANIMAL", "WATER", "DANGER"],
+  ["SPIDER", "ARACHNID", "TARANTULA", "WEB", "SILK", "LEGS", "ANIMAL", "BLACK", "SMALL"],
+  ["DRAGON", "WYVERN", "DRAKE", "SCALES", "WINGS", "HOARD", "MAGIC", "FIRE", "FLY"],
+  ["GHOST", "PHANTOM", "SPECTER", "HAUNT", "SHEET", "SPIRIT", "MAGIC", "NIGHT", "WHITE"],
+  ["VAMPIRE", "NOSFERATU", "BLOODSUCKER", "FANGS", "BAT", "COFFIN", "MAGIC", "NIGHT", "RED"],
+  ["WIZARD", "SORCERER", "MAGE", "WAND", "SPELL", "GRIMOIRE", "MAGIC", "OLD", "NIGHT"],
+  ["GRIFFIN", "CHIMERA", "SPHINX", "HORN", "WING", "MYTH", "MAGIC", "GOLD", "ANIMAL"],
+  ["CHAMELEON", "IGUANA", "GECKO", "CAMOUFLAGE", "LIZARD", "BRANCH", "ANIMAL", "GREEN", "COLOR"],
+  ["OCTOPUS", "SQUID", "KRAKEN", "TENTACLE", "INK", "SUCTION", "ANIMAL", "WATER", "DEEP"],
+  ["DOLPHIN", "PORPOISE", "WHALE", "SONAR", "FIN", "JUMP", "ANIMAL", "WATER", "FAST"],
+  ["EAGLE", "CONDOR", "VULTURE", "BEAK", "NEST", "SOAR", "ANIMAL", "SKY", "FLY"],
+  ["MOSQUITO", "GNAT", "MIDGE", "BITE", "ITCH", "POND", "ANIMAL", "FLY", "SMALL"],
+  ["LOBSTER", "CRAYFISH", "LANGOUSTE", "CLAW", "SHELL", "BOIL", "ANIMAL", "WATER", "RED"],
+  ["PEACH", "NECTARINE", "APRICOT", "CIDER", "PIE", "TREE", "FOOD", "SWEET", "PLANT"],
+  ["LEMON", "CITRUS", "LIME", "SOUR", "JUICE", "ZEST", "FOOD", "YELLOW", "PLANT"],
+  ["COFFEE", "ESPRESSO", "JAVA", "MUG", "ROAST", "CAFFEINE", "FOOD", "HOT", "BLACK"],
+  ["PIZZA", "CALZONE", "FOCACCIA", "CHEESE", "CRUST", "PEPPERONI", "FOOD", "HOT", "ROUND"],
+  ["CAKE", "PASTRY", "GATEAU", "FROSTING", "CANDLES", "BIRTHDAY", "FOOD", "PARTY", "SWEET"],
+  ["BANANA", "PLANTAIN", "MANGO", "PEEL", "MONKEY", "BUNCH", "FOOD", "YELLOW", "PLANT"],
+  ["BREAD", "LOAF", "BAGUETTE", "BUTTER", "CRUST", "OVEN", "FOOD", "WHITE", "HOME"],
+  ["PRETZEL", "BAGEL", "CROISSANT", "SALT", "DOUGH", "MUSTARD", "FOOD", "WORK", "SMALL"],
+  ["PANCAKE", "CREPE", "BLINTZ", "SYRUP", "BREAKFAST", "STACK", "FOOD", "ROUND", "SWEET"],
+  ["WAFFLE", "GRIDDLE", "BISCUIT", "SYRUP", "SQUARES", "CRISPY", "FOOD", "SWEET", "HOT"],
+  ["GRAPE", "RAISIN", "CURRANT", "VINE", "WINE", "CLUSTER", "FOOD", "PLANT", "SMALL"],
+  ["OLIVE", "CAPER", "PICKLE", "OIL", "MARTINI", "PIT", "FOOD", "GREEN", "PLANT"],
+  ["MUSHROOM", "TOADSTOOL", "FUNGUS", "CAP", "SPORE", "DAMP", "FOOD", "PLANT", "SMALL"],
+  ["COCKTAIL", "MOCKTAIL", "APERTIF", "SHAKER", "ICE", "BAR", "FOOD", "PARTY", "COLD"],
+  ["CHOCOLATE", "COCOA", "CACAO", "TRUFFLE", "BAR", "FUDGE", "FOOD", "SWEET", "DARK"],
+  ["SWORD", "BLADE", "DAGGER", "DUEL", "STEEL", "HILT", "WAR", "METAL", "SHARP"],
+  ["CROWN", "TIARA", "DIADEM", "KING", "ROYAL", "THRONE", "GOLD", "HEAD", "RICH"],
+  ["TREASURE", "LOOT", "BOUNTY", "CHEST", "MAP", "COINS", "GOLD", "RICH", "SECRET"],
+  ["CASTLE", "FORTRESS", "CITADEL", "MOAT", "RAMPART", "DRAWBRIDGE", "BUILDING", "STONE", "WAR"],
+  ["PYRAMID", "TOMB", "MAUSOLEUM", "PHARAOH", "MUMMY", "SAND", "BUILDING", "STONE", "OLD"],
+  ["SHIELD", "BUCKLER", "AEGIS", "ARMOR", "DEFEND", "CREST", "WAR", "METAL", "ROUND"],
+  ["HELMET", "CASQUE", "MORION", "CHINSTRAP", "SAFETY", "BIKER", "WAR", "HEAD", "METAL"],
+  ["CATAPULT", "TREBUCHET", "BALLISTA", "SIEGE", "SLING", "BOULDER", "WAR", "WOOD", "OLD"],
+  ["DIAMOND", "GEM", "JEWEL", "CARAT", "RING", "SPARKLE", "RICH", "SHINY", "STONE"],
+  ["TROPHY", "MEDALLION", "PRIZE", "WINNER", "CHAMPION", "PODIUM", "GOLD", "SHINY", "GAME"],
+  ["PIRATE", "BUCCANEER", "CORSAIR", "EYEPATCH", "PARROT", "SHIP", "WATER", "DANGER", "GOLD"],
+  ["KNIGHT", "PALADIN", "CAVALIER", "ARMOR", "HORSE", "JOUST", "WAR", "METAL", "OLD"],
+  ["FOSSIL", "RELIC", "ARTIFACT", "BONE", "DINOSAUR", "DIG", "SCIENCE", "STONE", "OLD"],
+  ["MONUMENT", "OBELISK", "MEMORIAL", "PLAZA", "PLAQUE", "HERO", "BUILDING", "STONE", "TALL"],
+  ["DUNGEON", "CELLAR", "CRYPT", "CHAINS", "GRATE", "PRISON", "BUILDING", "DARK", "STONE"],
+  ["MUSEUM", "GALLERY", "EXHIBIT", "CURATOR", "TOUR", "PLACARD", "BUILDING", "ART", "QUIET"],
+  ["LIBRARY", "ARCHIVE", "ATHENAEUM", "SHELF", "BOOKS", "LIBRARIAN", "BUILDING", "PAPER", "QUIET"],
+  ["STADIUM", "ARENA", "COLISEUM", "BLEACHERS", "CROWD", "FIELD", "BUILDING", "GAME", "LOUD"],
+  ["MANSION", "VILLA", "ESTATE", "CITY", "LAWN", "GLASS", "BUILDING", "RICH", "HOME"],
+  ["CABIN", "COTTAGE", "CHALET", "SNOW", "TIMBER", "HEARTH", "BUILDING", "WOOD", "HOME"],
+  ["TENT", "PAVILION", "TEEPEE", "CAMPING", "PEGS", "CAMPFIRE", "BUILDING", "TRAVEL", "NATURE"],
+  ["GARAGE", "CARPORT", "WORKSHOP", "CAR", "WRENCH", "DRIVEWAY", "BUILDING", "HOME", "TOOL"],
+  ["CHIMNEY", "FLUE", "SMOKESTACK", "FIREPLACE", "BRICK", "SANTA", "BUILDING", "FIRE", "HOME"],
+  ["ELEVATOR", "LIFT", "HOIST", "FLOOR", "BUTTON", "CABLE", "BUILDING", "METAL", "TALL"],
+  ["AQUARIUM", "RESERVOIR", "LAGOON", "CORAL", "GLASS", "FISH", "BUILDING", "WATER", "BLUE"],
+  ["ORCHARD", "GROVE", "VINEYARD", "TREES", "HARVEST", "BASKET", "PLANT", "NATURE", "FOOD"],
+  ["GARDEN", "MEADOW", "PASTURE", "FLOWER", "HOSE", "SOIL", "PLANT", "HOME", "GREEN"],
+  ["PILLOW", "CUSHION", "BOLSTER", "BED", "DOWN", "SLEEP", "HOME", "WHITE", "NIGHT"],
+  ["CARPET", "RUG", "MAT", "FLOOR", "VACUUM", "WOOL", "HOME", "COLOR", "CLOTHING"],
+  ["REFRIGERATOR", "FREEZER", "ICEBOX", "CHILL", "MILK", "COOLER", "HOME", "COLD", "FOOD"],
+  ["ROBE", "CLOAK", "MANTLE", "SASH", "SILK", "DRAPE", "CLOTHING", "ART", "COLOR"],
+  ["HAT", "FEDORA", "SOMBRERO", "BRIM", "FIESTA", "CROWNED", "CLOTHING", "HEAD", "HOT"],
+  ["BOOTS", "GALOSHES", "WELLIES", "LEATHER", "MUD", "LACES", "CLOTHING", "WORK", "TRAVEL"],
+  ["SPECTACLES", "MONOCLE", "GOGGLES", "LENS", "FRAME", "READ", "CLOTHING", "GLASS", "HEAD"],
+  ["RIBBON", "SASHES", "STREAMER", "GIFT", "SILK", "KNOT", "CLOTHING", "PARTY", "COLOR"],
+  ["ZIPPER", "FASTENER", "CLASP", "JACKET", "TEETH", "PULL", "CLOTHING", "METAL", "SMALL"],
+  ["MASK", "VISOR", "DISGUISE", "COSTUME", "EYES", "PARTY", "CLOTHING", "HEAD", "SECRET"],
+  ["FEATHER", "PLUME", "QUILL", "BIRD", "WING", "LIGHTWEIGHT", "ANIMAL", "FLY", "WHITE"],
+  ["DOCTOR", "PHYSICIAN", "SURGEON", "CLINIC", "HEARTBEAT", "STETHOSCOPE", "HEALTH", "WORK", "SCIENCE"],
+  ["BANDAGE", "GAUZE", "PLASTER", "WOUND", "WRAP", "CLINIC", "HEALTH", "WHITE", "SMALL"],
+  ["ENVELOPE", "MAILER", "PACKET", "STAMP", "NOTE", "SEAL", "PAPER", "WORK", "SECRET"],
+  ["POSTCARD", "MISSIVE", "TELEGRAM", "STAMP", "VACATION", "PHOTO", "PAPER", "TRAVEL", "ART"],
+  ["CIPHER", "CODE", "CRYPTOGRAM", "PUZZLING", "SECRET", "KEY", "GAME", "PAPER", "WORK"],
+  ["WALLET", "BILLFOLD", "PURSE", "CASH", "CARD", "POCKET", "RICH", "CLOTHING", "MONEY"],
+  ["WHISTLE", "SIREN", "HORNPIPE", "REFEREE", "BLOW", "RAIL", "TOOL", "LOUD", "SMALL"]
+]
+  </script>
 
   <script>
     (() => {
-      const STORAGE_KEY = 'decrypto_openrouter_settings_v1';
-
-      const WORD_BANK = [
-        'ANCHOR', 'APPLE', 'AQUARIUM', 'ASTRONAUT', 'ATLAS', 'AVALANCHE', 'BALLOON', 'BAMBOO',
-        'BANANA', 'BARCODE', 'BARREL', 'BATTERY', 'BEACON', 'BEAVER', 'BICYCLE', 'BINOCULARS',
-        'BLIZZARD', 'BOOMERANG', 'BOTTLE', 'BOULDER', 'BRIDGE', 'BROOM', 'BUBBLE', 'BUCKLE',
-        'CACTUS', 'CALENDAR', 'CAMERA', 'CAMPFIRE', 'CANDLE', 'CANYON', 'CARNIVAL', 'CARPET',
-        'CASTLE', 'CATAPULT', 'CAVERN', 'CHAMELEON', 'CHANDELIER', 'CHESS', 'CHIMNEY', 'CIRCUS',
-        'CLOCK', 'CLOUD', 'COBWEB', 'COCKTAIL', 'COMPASS', 'CONFETTI', 'CORAL', 'CORKSCREW',
-        'CROWN', 'CRYSTAL', 'CURTAIN', 'CYCLONE', 'DAGGER', 'DANDELION', 'DESERT', 'DETECTIVE',
-        'DIAMOND', 'DINOSAUR', 'DOLPHIN', 'DOMINO', 'DRAGONFLY', 'DRUM', 'DUNGEON', 'ECLIPSE',
-        'ELEVATOR', 'EMERALD', 'ENVELOPE', 'ESPRESSO', 'FEATHER', 'FESTIVAL', 'FIREWORK', 'FLAMINGO',
-        'FLASHLIGHT', 'FOSSIL', 'FOUNTAIN', 'FREEZER', 'GALAXY', 'GARAGE', 'GHOST', 'GLACIER',
-        'GLASSES', 'GLOBE', 'GONDOLA', 'GRAVITY', 'GUITAR', 'HAMMOCK', 'HAMMER', 'HARBOR',
-        'HARP', 'HELMET', 'HORIZON', 'HOURGLASS', 'HURRICANE', 'ICEBERG', 'IGLOO', 'ISLAND',
-        'JIGSAW', 'JUNGLE', 'KALEIDOSCOPE', 'KANGAROO', 'KEYHOLE', 'KIMONO', 'KITE', 'KNIGHT',
-        'LABYRINTH', 'LADDER', 'LANTERN', 'LASER', 'LAVA', 'LEMON', 'LIGHTHOUSE', 'LIGHTNING',
-        'LOBSTER', 'LOCKET', 'MAGNET', 'MAMMOTH', 'MANSION', 'MARATHON', 'MARBLE', 'MASK',
-        'MAZE', 'METEOR', 'MICROSCOPE', 'MIRAGE', 'MIRROR', 'MONUMENT', 'MOONLIGHT', 'MOSQUITO',
-        'MOUNTAIN', 'MUMMY', 'MUSEUM', 'MUSHROOM', 'MUSTACHE', 'NEBULA', 'NEEDLE', 'NIGHTMARE',
-        'NOODLE', 'OASIS', 'OCTOPUS', 'OLIVE', 'ORCHARD', 'ORIGAMI', 'OSTRICH', 'OWL',
-        'OXYGEN', 'PADDLE', 'PALACE', 'PANCAKE', 'PARACHUTE', 'PARROT', 'PASSPORT', 'PEACOCK',
-        'PEARL', 'PENDULUM', 'PENGUIN', 'PERFUME', 'PHANTOM', 'PIANO', 'PICNIC', 'PILLOW',
-        'PINEAPPLE', 'PIRATE', 'PLANET', 'PLATYPUS', 'POCKET', 'POPCORN', 'PORTRAIT', 'POSTCARD',
-        'POTION', 'PRETZEL', 'PRISM', 'PUMPKIN', 'PUZZLE', 'PYRAMID', 'QUARTZ', 'QUICKSAND',
-        'RADAR', 'RAINBOW', 'RAVEN', 'REFRIGERATOR', 'RIBBON', 'RIDDLE', 'RIVER', 'ROBOT',
-        'ROCKET', 'ROLLERCOASTER', 'ROULETTE', 'RUBY', 'SAFARI', 'SAILBOAT', 'SANDCASTLE', 'SATELLITE',
-        'SAXOPHONE', 'SCARECROW', 'SCISSORS', 'SCORPION', 'SCULPTURE', 'SEAHORSE', 'SHADOW', 'SHARK',
-        'SHIELD', 'SHIPWRECK', 'SKELETON', 'SKYSCRAPER', 'SLEDGE', 'SNOWFLAKE', 'SOMBRERO', 'SPACESHIP',
-        'SPIDER', 'SPIRAL', 'SPONGE', 'STADIUM', 'STAIRCASE', 'STARFISH', 'STATUE', 'SUBMARINE',
-        'SUITCASE', 'SUNFLOWER', 'SURFBOARD', 'SWAMP', 'SWORD', 'SYMPHONY', 'TANGO', 'TAPESTRY',
-        'TELESCOPE', 'TEMPLE', 'TENT', 'THEATER', 'THERMOMETER', 'THUNDER', 'TICKET', 'TIGER',
-        'TIMBER', 'TOASTER', 'TORNADO', 'TORPEDO', 'TOTEM', 'TRAFFIC', 'TRAIN', 'TRAMPOLINE',
-        'TREASURE', 'TROPHY', 'TRUMPET', 'TSUNAMI', 'TUNNEL', 'TURTLE', 'UMBRELLA', 'UNICORN',
-        'VACUUM', 'VALLEY', 'VAMPIRE', 'VAULT', 'VELVET', 'VENOM', 'VIOLIN', 'VOLCANO',
-        'VORTEX', 'WAFFLE', 'WATERFALL', 'WHALE', 'WHIRLPOOL', 'WHISTLE', 'WINDMILL', 'WIZARD',
-        'WRECKAGE', 'XYLOPHONE', 'YACHT', 'ZEBRA', 'ZIPPER', 'ZOMBIE'
-      ];
-
       // All 24 valid 3-digit codes from {1, 2, 3, 4} without repeats
       const ALL_CODES = [];
       for (let a = 1; a <= 4; a++) {
@@ -1142,20 +1001,10 @@
         }
       }
 
-      const DEFAULT_SETTINGS = {
-        apiKey: '',
-        model: 'z-ai/glm-5.3-flash',
-        reasoningEffort: 'low'
-      };
-
-      let settings = { ...DEFAULT_SETTINGS, ...loadSettings() };
+      let wordBank = JSON.parse(document.getElementById('wordBankData').textContent);
       let game = null;
       let uiState = {
-        maskWords: false,
-        loading: false,
-        loadingText: '',
-        error: null,
-        // Human guess state for current step
+        humanClues: ['', '', ''],
         humanInterceptGuess: [null, null, null],
         humanDecryptGuess: [null, null, null]
       };
@@ -1171,18 +1020,9 @@
         t2Mis1: document.getElementById('t2Mis1'),
         t2Mis2: document.getElementById('t2Mis2'),
         newGameBtn: document.getElementById('newGameBtn'),
+        loadJsonBtn: document.getElementById('loadJsonBtn'),
+        jsonFileInput: document.getElementById('jsonFileInput'),
         rulesBtn: document.getElementById('rulesBtn'),
-        aiLogBtn: document.getElementById('aiLogBtn'),
-        settingsBtn: document.getElementById('settingsBtn'),
-        modelBadge: document.getElementById('modelBadge'),
-        apiBanner: document.getElementById('apiBanner'),
-        bannerSettingsBtn: document.getElementById('bannerSettingsBtn'),
-        toggleMaskBtn: document.getElementById('toggleMaskBtn'),
-        team1KeywordsGrid: document.getElementById('team1KeywordsGrid'),
-        stepClue: document.getElementById('stepClue'),
-        stepIntercept: document.getElementById('stepIntercept'),
-        stepDecrypt: document.getElementById('stepDecrypt'),
-        stepReveal: document.getElementById('stepReveal'),
         activeStage: document.getElementById('activeStage'),
         t2RevealStatus: document.getElementById('t2RevealStatus'),
         t2SheetHead: document.getElementById('t2SheetHead'),
@@ -1191,43 +1031,11 @@
         t1SheetBody: document.getElementById('t1SheetBody'),
         logCountPill: document.getElementById('logCountPill'),
         roundLogList: document.getElementById('roundLogList'),
-        // Settings modal
-        settingsModal: document.getElementById('settingsModal'),
-        closeSettingsBtn: document.getElementById('closeSettingsBtn'),
-        cancelSettingsBtn: document.getElementById('cancelSettingsBtn'),
-        saveSettingsBtn: document.getElementById('saveSettingsBtn'),
-        apiKeyInput: document.getElementById('apiKeyInput'),
-        toggleKeyBtn: document.getElementById('toggleKeyBtn'),
-        modelInput: document.getElementById('modelInput'),
-        reasoningSelect: document.getElementById('reasoningSelect'),
-        // Rules modal
         rulesModal: document.getElementById('rulesModal'),
         closeRulesBtn: document.getElementById('closeRulesBtn'),
         okRulesBtn: document.getElementById('okRulesBtn'),
-        // AI log modal
-        aiLogModal: document.getElementById('aiLogModal'),
-        closeAiLogBtn: document.getElementById('closeAiLogBtn'),
-        okAiLogBtn: document.getElementById('okAiLogBtn'),
-        aiLogBody: document.getElementById('aiLogBody'),
         toast: document.getElementById('toast')
       };
-
-      function loadSettings() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          return raw ? JSON.parse(raw) : {};
-        } catch {
-          return {};
-        }
-      }
-
-      function saveSettings() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-        } catch (err) {
-          showToast('Failed to save settings: ' + err.message);
-        }
-      }
 
       function showToast(msg) {
         el.toast.textContent = msg;
@@ -1258,36 +1066,72 @@
       }
 
       // ---------------------------------------------------------
+      // Word Array Dealing: Pop 1 of first 3 as Code Word
+      // ---------------------------------------------------------
+      function buildTeamSlot(rawArray) {
+        const arr = rawArray.map(w => String(w).trim().toUpperCase());
+        const codeIdx = Math.floor(Math.random() * Math.min(3, arr.length));
+        const codeWord = arr[codeIdx];
+
+        const clues = [];
+        arr.forEach((word, idx) => {
+          if (idx === codeIdx) return; // popped out
+          let tier = 'general';
+          let specificity = 1;
+          if (idx < 3) {
+            tier = 'synonym';
+            specificity = 3;
+          } else if (idx < 6) {
+            tier = 'related';
+            specificity = 2;
+          }
+          clues.push({ word, tier, specificity, used: false });
+        });
+
+        return {
+          codeWord,
+          rawArray: arr,
+          clues // 8 remaining clues: 2 synonym, 3 related, 3 general
+        };
+      }
+
+      // ---------------------------------------------------------
       // Game Initialization & Round Setup
       // ---------------------------------------------------------
       function startNewGame() {
-        const words = shuffle(WORD_BANK);
-        const t1Words = words.slice(0, 4);
-        const t2Words = words.slice(4, 8);
+        const shuffledArrays = shuffle(wordBank);
+        if (shuffledArrays.length < 8) {
+          showToast('Word bank needs at least 8 arrays.');
+          return;
+        }
+
+        const t1Slots = shuffledArrays.slice(0, 4).map(buildTeamSlot);
+        const t2Slots = shuffledArrays.slice(4, 8).map(buildTeamSlot);
 
         game = {
           round: 1,
           maxRounds: 8,
           phase: 'CLUE', // CLUE | INTERCEPT | DECRYPT | REVEAL | GAME_OVER
-          winner: null, // 'TEAM1' | 'TEAM2' | 'TIE'
+          winner: null,
           winReason: '',
           team1: {
-            words: t1Words,
+            slots: t1Slots,
+            words: t1Slots.map(s => s.codeWord),
             deck: shuffle(ALL_CODES),
             interceptions: 0,
             miscommunications: 0,
             history: { 1: [], 2: [], 3: [], 4: [] }
           },
           team2: {
-            words: t2Words,
+            slots: t2Slots,
+            words: t2Slots.map(s => s.codeWord),
             deck: shuffle(ALL_CODES),
             interceptions: 0,
             miscommunications: 0,
             history: { 1: [], 2: [], 3: [], 4: [] }
           },
           current: null,
-          logs: [],
-          aiDebugLogs: []
+          logs: []
         };
 
         startRound(1);
@@ -1296,7 +1140,7 @@
       function startRound(roundNum) {
         game.round = roundNum;
         game.phase = 'CLUE';
-        const isHumanEncryptor = roundNum % 2 === 1; // Odd rounds: Human encrypts; Even rounds: AI teammate encrypts
+        const isHumanEncryptor = roundNum % 2 === 1;
         const t1Code = game.team1.deck.pop() || randomCode();
         const t2Code = game.team2.deck.pop() || randomCode();
 
@@ -1305,367 +1149,327 @@
           isHumanEncryptor,
           t1Code,
           t2Code,
-          t1Clues: null, // array of 3 strings
-          t2Clues: null, // array of 3 strings
-          t2EncryptReasoning: '',
+          t1Clues: null,
+          t2Clues: null,
           t1EncryptReasoning: '',
-          // Guesses
-          t2InterceptGuess: null, // Team 2 guessing Team 1's code
+          t2EncryptReasoning: '',
+          t2InterceptGuess: null,
           t2InterceptReason: '',
-          t1AiSuggestion: null,   // AI Teammate suggestion for Team 2's code
+          t1AiSuggestion: null,
           t1AiSuggestionReason: '',
-          t1InterceptGuess: null, // Human final guess for Team 2's code
-          t1DecryptGuess: null,   // Team 1 guessing own code (AI on odd, Human on even)
+          t1InterceptGuess: null,
+          t1DecryptGuess: null,
           t1DecryptReason: '',
-          t2DecryptGuess: null,   // Team 2 AI guessing own code
+          t2DecryptGuess: null,
           t2DecryptReason: ''
         };
 
-        uiState.error = null;
-        uiState.loading = false;
+        uiState.humanClues = ['', '', ''];
         uiState.humanInterceptGuess = [null, null, null];
         uiState.humanDecryptGuess = [null, null, null];
 
-        renderAll();
-
-        // On even rounds, AI Teammate and Team 2 AI both generate clues automatically
         if (!isHumanEncryptor) {
-          runEvenRoundClueGeneration();
-        }
-      }
-
-      // ---------------------------------------------------------
-      // OpenRouter Stateless Task Calls & Parsing
-      // ---------------------------------------------------------
-      function formatHistoryForPrompt(historyObj) {
-        const lines = [];
-        for (let num = 1; num <= 4; num++) {
-          const list = historyObj[num] || [];
-          lines.push(`Number ${num}: ${list.length ? list.map(x => `"${x.word}"`).join(', ') : '(none yet)'}`);
-        }
-        return lines.join('\n');
-      }
-
-      function extractJsonObject(text) {
-        const cleaned = String(text || '').trim();
-        // Strip markdown fences if present
-        const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
-        const candidate = fenceMatch ? fenceMatch[1].trim() : cleaned;
-        const start = candidate.indexOf('{');
-        const end = candidate.lastIndexOf('}');
-        if (start === -1 || end === -1 || end <= start) {
-          throw new Error('Model response did not contain a JSON object.');
-        }
-        return JSON.parse(candidate.slice(start, end + 1));
-      }
-
-      function normalizeCodeGuess(raw) {
-        const digits = String(raw || '').replace(/[^1-4]/g, '');
-        if (digits.length !== 3) return null;
-        const set = new Set(digits.split(''));
-        if (set.size !== 3) return null;
-        return digits;
-      }
-
-      async function callOpenRouterTask(taskLabel, systemPrompt, userPrompt) {
-        if (!settings.apiKey.trim()) {
-          throw new Error('OpenRouter API key is missing. Please add it in Settings.');
-        }
-
-        const payload = {
-          model: (settings.model || 'z-ai/glm-5.3-flash').trim(),
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: userPrompt }
-          ],
-          temperature: 0.7
-        };
-
-        if (settings.reasoningEffort && settings.reasoningEffort !== 'omit') {
-          if (settings.reasoningEffort === 'none') {
-            payload.reasoning = { enabled: false };
-          } else {
-            payload.reasoning = { effort: settings.reasoningEffort };
-          }
-        }
-
-        const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${settings.apiKey.trim()}`,
-            'Content-Type': 'application/json',
-            'HTTP-Referer': window.location.href,
-            'X-Title': 'Decrypto AI'
-          },
-          body: JSON.stringify(payload)
-        });
-
-        if (!res.ok) {
-          let errMsg = `HTTP ${res.status}`;
-          try {
-            const j = await res.json();
-            errMsg = j?.error?.message || errMsg;
-          } catch {
-            // ignore
-          }
-          throw new Error(errMsg);
-        }
-
-        const data = await res.json();
-        const content = data?.choices?.[0]?.message?.content || '';
-        game.aiDebugLogs.unshift({
-          round: game.round,
-          task: taskLabel,
-          prompt: userPrompt,
-          response: content,
-          timestamp: new Date().toLocaleTimeString()
-        });
-
-        return content;
-      }
-
-      async function aiGenerateClues(teamLabel, words, code, historyObj) {
-        const digits = code.split('').map(Number);
-        const targetWordsList = digits.map(d => `${d} (${words[d - 1]})`).join(', ');
-
-        const sys = `You are playing the board game Decrypto. Respond ONLY with a valid JSON object and no extra text.`;
-        const usr = `Here are your team's shared secrets:
-${words[0]} is 1
-${words[1]} is 2
-${words[2]} is 3
-${words[3]} is 4
-
-Previously used clues for each number:
-${formatHistoryForPrompt(historyObj)}
-
-The sequence you are trying to have your teammate guess is: ${code.split('').join('-')} (meaning: ${targetWordsList}).
-
-Come up with a 3-part clue so your teammate knows the correct answer, without making it easy for the opposing team to intercept.
-Rules:
-- Clues should relate to your team's shared secrets.
-- Don't use the secret words or obvious root/substring variants.
-- Each clue should be 1 word (or a short 2-word phrase at most).
-
-Respond ONLY with JSON in this exact format:
-{"clues": ["clue1", "clue2", "clue3"], "reasoning": "brief 1-sentence note"}`;
-
-        const raw = await callOpenRouterTask(`${teamLabel}: Generate Clues`, sys, usr);
-        const parsed = extractJsonObject(raw);
-        if (!Array.isArray(parsed.clues) || parsed.clues.length !== 3) {
-          throw new Error(`${teamLabel} clues JSON missing 3 clues.`);
-        }
-        return {
-          clues: parsed.clues.map(c => String(c).trim()),
-          reasoning: String(parsed.reasoning || '').trim()
-        };
-      }
-
-      async function aiDecryptOwnCode(teamLabel, words, historyObj, clues) {
-        const sys = `You are playing the board game Decrypto. Respond ONLY with a valid JSON object and no extra text.`;
-        const usr = `Here are your team's shared secrets:
-${words[0]} is 1
-${words[1]} is 2
-${words[2]} is 3
-${words[3]} is 4
-
-Previously used clues for each number:
-${formatHistoryForPrompt(historyObj)}
-
-Your teammate gave this 3-part clue:
-"${clues[0]}" - "${clues[1]}" - "${clues[2]}"
-
-What is the 3-digit sequence your teammate is trying to communicate?
-Respond ONLY with JSON in this exact format:
-{"guess": "123", "reasoning": "brief 1-sentence explanation"}`;
-
-        const raw = await callOpenRouterTask(`${teamLabel}: Decrypt Own Code`, sys, usr);
-        const parsed = extractJsonObject(raw);
-        const guess = normalizeCodeGuess(parsed.guess);
-        if (!guess) {
-          throw new Error(`${teamLabel} returned invalid 3-digit guess: "${parsed.guess}"`);
-        }
-        return {
-          guess,
-          reasoning: String(parsed.reasoning || '').trim()
-        };
-      }
-
-      async function aiInterceptCode(teamLabel, opponentHistoryObj, clues) {
-        const sys = `You are playing the board game Decrypto. Respond ONLY with a valid JSON object and no extra text.`;
-        const usr = `Previously used clues for each number:
-${formatHistoryForPrompt(opponentHistoryObj)}
-
-The opposing team gave this 3-part clue:
-"${clues[0]}" - "${clues[1]}" - "${clues[2]}"
-
-What is the 3-digit sequence the opposing team is trying to communicate?
-Respond ONLY with JSON in this exact format:
-{"guess": "123", "reasoning": "brief 1-sentence deduction"}`;
-
-        const raw = await callOpenRouterTask(`${teamLabel}: Intercept Code`, sys, usr);
-        const parsed = extractJsonObject(raw);
-        const guess = normalizeCodeGuess(parsed.guess);
-        if (!guess) {
-          throw new Error(`${teamLabel} returned invalid interception guess: "${parsed.guess}"`);
-        }
-        return {
-          guess,
-          reasoning: String(parsed.reasoning || '').trim()
-        };
-      }
-
-      // ---------------------------------------------------------
-      // Round Phase Orchestration
-      // ---------------------------------------------------------
-      async function submitHumanClues(c1, c2, c3) {
-        const cur = game.current;
-        cur.t1Clues = [c1, c2, c3];
-        uiState.error = null;
-        uiState.loading = true;
-        uiState.loadingText = 'Team 2 is generating clues and analyzing Round ' + game.round + '...';
-        renderAll();
-
-        try {
-          // 1. Team 2 AI generates clues
-          const t2Res = await aiGenerateClues('Team 2', game.team2.words, cur.t2Code, game.team2.history);
-          cur.t2Clues = t2Res.clues;
-          cur.t2EncryptReasoning = t2Res.reasoning;
-
-          // 2. Team 2 guesses Team 1's code (random on Round 1, AI on Round 2+)
-          await runInterceptionPreparation();
-        } catch (err) {
-          uiState.loading = false;
-          uiState.error = err.message;
-          renderAll();
-        }
-      }
-
-      async function runEvenRoundClueGeneration() {
-        const cur = game.current;
-        uiState.error = null;
-        uiState.loading = true;
-        uiState.loadingText = `AI Teammate & Team 2 are generating clues for Round ${game.round}...`;
-        renderAll();
-
-        try {
-          const [t1Res, t2Res] = await Promise.all([
-            aiGenerateClues('Team 1 (AI Teammate)', game.team1.words, cur.t1Code, game.team1.history),
-            aiGenerateClues('Team 2', game.team2.words, cur.t2Code, game.team2.history)
-          ]);
-          cur.t1Clues = t1Res.clues;
-          cur.t1EncryptReasoning = t1Res.reasoning;
-          cur.t2Clues = t2Res.clues;
-          cur.t2EncryptReasoning = t2Res.reasoning;
-
-          await runInterceptionPreparation();
-        } catch (err) {
-          uiState.loading = false;
-          uiState.error = err.message;
-          renderAll();
-        }
-      }
-
-      async function runInterceptionPreparation() {
-        const cur = game.current;
-        uiState.loadingText = 'Preparing interception phase...';
-        renderAll();
-
-        if (game.round === 1) {
-          // Per user spec: on Round 1, Team 2 picks randomly rather than wasting an AI call
-          cur.t2InterceptGuess = randomCode();
-          cur.t2InterceptReason = 'Round 1: No prior clue history — picked randomly (1 in 24 chance).';
-          cur.t1AiSuggestion = randomCode();
-          cur.t1AiSuggestionReason = 'Round 1: No prior clue history for Team 2 yet — random suggestion.';
+          // Even rounds: AI Teammate and Team 2 AI generate clues deterministically
+          const t1Res = aiPickClues(game.team1, t1Code);
+          const t2Res = aiPickClues(game.team2, t2Code);
+          game.current.t1Clues = t1Res.clues;
+          game.current.t1EncryptReasoning = t1Res.reasoning;
+          game.current.t2Clues = t2Res.clues;
+          game.current.t2EncryptReasoning = t2Res.reasoning;
+          prepareInterceptionPhase();
         } else {
-          const [t2Int, t1Sug] = await Promise.all([
-            aiInterceptCode('Team 2', game.team1.history, cur.t1Clues),
-            aiInterceptCode('Team 1 (AI Teammate)', game.team2.history, cur.t2Clues)
-          ]);
-          cur.t2InterceptGuess = t2Int.guess;
-          cur.t2InterceptReason = t2Int.reasoning;
-          cur.t1AiSuggestion = t1Sug.guess;
-          cur.t1AiSuggestionReason = t1Sug.reasoning;
+          renderAll();
+        }
+      }
+
+      // ---------------------------------------------------------
+      // Deterministic AI Algorithms
+      // ---------------------------------------------------------
+
+      // 1. AI Encryptor: start with least specific word not in any other team array;
+      //    if none exists for a word, pick a synonym-specific clue so it can be disambiguated.
+      function aiPickClues(team, code) {
+        const digits = code.split('').map(Number);
+
+        function appearsInOtherSlots(word, ownSlotIdx) {
+          return team.slots.some((s, idx) => {
+            if (idx === ownSlotIdx) return false;
+            return s.codeWord === word || s.clues.some(c => c.word === word);
+          });
         }
 
-        uiState.loading = false;
+        const chosen = [null, null, null];
+        const chosenSet = new Set();
+        const notes = [];
+
+        // First pass: check if each digit has a unique unused clue (least specific first)
+        const uniqueCandidates = digits.map((d) => {
+          const slotIdx = d - 1;
+          const slot = team.slots[slotIdx];
+          const unused = slot.clues
+            .filter(c => !c.used)
+            .sort((a, b) => a.specificity - b.specificity); // 1 (general) -> 2 (related) -> 3 (synonym)
+          return unused.filter(c => !appearsInOtherSlots(c.word, slotIdx));
+        });
+
+        const allHaveUnique = uniqueCandidates.every(list => list.length > 0);
+
+        digits.forEach((d, i) => {
+          const slotIdx = d - 1;
+          const slot = team.slots[slotIdx];
+          const unused = slot.clues.filter(c => !c.used && !chosenSet.has(c.word));
+
+          let pick = null;
+          if (allHaveUnique) {
+            const availUnique = uniqueCandidates[i].filter(c => !chosenSet.has(c.word));
+            pick = availUnique[0] || null;
+            if (pick) notes.push(`#${d}: "${pick.word}" (${pick.tier}, unique)`);
+          } else {
+            // At least one word lacks a unique clue -> prioritize synonym-specific for ambiguous words
+            const availUnique = uniqueCandidates[i].filter(c => !chosenSet.has(c.word));
+            if (availUnique.length > 0) {
+              pick = availUnique[0];
+              notes.push(`#${d}: "${pick.word}" (${pick.tier}, unique)`);
+            } else {
+              // Must disambiguate with a synonym-specific clue (highest specificity first)
+              const bySpecificityDesc = [...unused].sort((a, b) => b.specificity - a.specificity);
+              pick = bySpecificityDesc[0] || null;
+              if (pick) notes.push(`#${d}: "${pick.word}" (${pick.tier} to disambiguate)`);
+            }
+          }
+
+          if (!pick) {
+            pick = unused[0] || slot.clues[0];
+          }
+          chosen[i] = pick.word;
+          chosenSet.add(pick.word);
+        });
+
+        return {
+          clues: chosen,
+          reasoning: notes.join(' · ')
+        };
+      }
+
+      // 2. AI Decrypt Own Team: use available clues; if a clue could apply to more than one slot,
+      //    resolve unambiguous clues first, then assign ambiguous ones to whatever remains.
+      function aiDecryptOwn(team, clues) {
+        const candidatesPerClue = clues.map((clueWord) => {
+          const matches = [];
+          team.slots.forEach((slot, idx) => {
+            const found = slot.clues.find(c => c.word === clueWord);
+            if (found) {
+              matches.push({ digit: idx + 1, specificity: found.specificity, tier: found.tier });
+            }
+          });
+          return matches;
+        });
+
+        const assigned = [null, null, null];
+        const usedDigits = new Set();
+
+        // Iterative constraint propagation (single-match clues first)
+        let changed = true;
+        while (changed) {
+          changed = false;
+          for (let i = 0; i < 3; i++) {
+            if (assigned[i] !== null) continue;
+            const valid = candidatesPerClue[i].filter(m => !usedDigits.has(m.digit));
+            if (valid.length === 1) {
+              assigned[i] = valid[0].digit;
+              usedDigits.add(valid[0].digit);
+              changed = true;
+            }
+          }
+        }
+
+        // Assign any remaining ambiguous clues to the best remaining valid digits
+        const unassignedIndices = [0, 1, 2].filter(i => assigned[i] === null);
+        if (unassignedIndices.length > 0) {
+          const remainingDigits = [1, 2, 3, 4].filter(d => !usedDigits.has(d));
+          let bestScore = -1;
+          let bestAssignment = null;
+
+          function permuteAssign(pos, currentAssign, usedSet, score) {
+            if (pos === unassignedIndices.length) {
+              if (score > bestScore) {
+                bestScore = score;
+                bestAssignment = [...currentAssign];
+              }
+              return;
+            }
+            const clueIdx = unassignedIndices[pos];
+            for (const d of remainingDigits) {
+              if (usedSet.has(d)) continue;
+              const match = candidatesPerClue[clueIdx].find(m => m.digit === d);
+              const stepScore = match ? match.specificity * 10 : 0;
+              usedSet.add(d);
+              currentAssign[clueIdx] = d;
+              permuteAssign(pos + 1, currentAssign, usedSet, score + stepScore);
+              usedSet.delete(d);
+              currentAssign[clueIdx] = null;
+            }
+          }
+
+          permuteAssign(0, [...assigned], new Set(usedDigits), 0);
+          if (bestAssignment) {
+            for (let i = 0; i < 3; i++) assigned[i] = bestAssignment[i];
+          }
+        }
+
+        return {
+          guess: assigned.join(''),
+          reasoning: 'Matched clues against team arrays (unambiguous slots resolved first).'
+        };
+      }
+
+      // 3. AI Intercept Opponent: scan word bank arrays for highest coincidence
+      //    between opponent's revealed clue history and current clues.
+      function aiInterceptOpponent(opponentHistory, clues) {
+        const hasHistory = [1, 2, 3, 4].some(n => (opponentHistory[n] || []).length > 0);
+        if (!hasHistory) {
+          return {
+            guess: randomCode(),
+            reasoning: 'Round 1: No prior clue history — picked randomly (1 in 24).'
+          };
+        }
+
+        // Score matrix: score[clueIdx][digit 1..4]
+        const scores = clues.map((clueWord) => {
+          const byDigit = {};
+          for (let n = 1; n <= 4; n++) {
+            const revealed = (opponentHistory[n] || []).map(x => x.word);
+            let digitScore = 0;
+
+            for (const arr of wordBank) {
+              const clueIdxInArr = arr.indexOf(clueWord);
+              if (clueIdxInArr === -1) continue;
+
+              // Count how many revealed clues for #n also appear in this array
+              let coincidence = 0;
+              for (const rev of revealed) {
+                if (arr.includes(rev)) coincidence++;
+              }
+
+              if (coincidence > 0) {
+                const tierBonus = clueIdxInArr < 3 ? 3 : (clueIdxInArr < 6 ? 2 : 1);
+                digitScore += coincidence * 10 + tierBonus;
+              }
+            }
+            byDigit[n] = digitScore;
+          }
+          return byDigit;
+        });
+
+        let bestScore = -1;
+        let topCodes = [];
+
+        for (const code of ALL_CODES) {
+          const [d1, d2, d3] = code.split('').map(Number);
+          const total = scores[0][d1] + scores[1][d2] + scores[2][d3];
+          if (total > bestScore) {
+            bestScore = total;
+            topCodes = [code];
+          } else if (total === bestScore) {
+            topCodes.push(code);
+          }
+        }
+
+        const guess = topCodes[Math.floor(Math.random() * topCodes.length)];
+        const reason = bestScore > 0
+          ? `Highest array coincidence score (${bestScore}) with revealed clues.`
+          : 'No array overlaps found with revealed clues — best-guess fallback.';
+
+        return { guess, reasoning: reason };
+      }
+
+      // ---------------------------------------------------------
+      // Round Flow
+      // ---------------------------------------------------------
+      function submitHumanClues() {
+        if (uiState.humanClues.some(c => !c)) {
+          showToast('Select a clue for all 3 words.');
+          return;
+        }
+        const cur = game.current;
+        cur.t1Clues = [...uiState.humanClues];
+
+        // Team 2 AI generates clues
+        const t2Res = aiPickClues(game.team2, cur.t2Code);
+        cur.t2Clues = t2Res.clues;
+        cur.t2EncryptReasoning = t2Res.reasoning;
+
+        prepareInterceptionPhase();
+      }
+
+      function prepareInterceptionPhase() {
+        const cur = game.current;
+        const t2Int = aiInterceptOpponent(game.team1.history, cur.t1Clues);
+        const t1Sug = aiInterceptOpponent(game.team2.history, cur.t2Clues);
+
+        cur.t2InterceptGuess = t2Int.guess;
+        cur.t2InterceptReason = t2Int.reasoning;
+        cur.t1AiSuggestion = t1Sug.guess;
+        cur.t1AiSuggestionReason = t1Sug.reasoning;
+
         game.phase = 'INTERCEPT';
         renderAll();
       }
 
-      async function submitHumanInterceptGuess() {
+      function submitHumanInterceptGuess() {
         const guess = uiState.humanInterceptGuess.join('');
         if (guess.length !== 3) {
-          showToast('Select 3 unique digits (1–4) for your interception guess.');
+          showToast('Select 3 unique numbers (1–4) for your interception guess.');
           return;
         }
         const cur = game.current;
         cur.t1InterceptGuess = guess;
-        uiState.error = null;
 
         if (cur.isHumanEncryptor) {
-          // Odd round: AI Teammate decrypts Team 1, AI Team 2 decrypts Team 2
-          uiState.loading = true;
-          uiState.loadingText = 'Both teams are decrypting their own codes...';
-          game.phase = 'DECRYPT';
-          renderAll();
-          await runAiDecryptsAndFinish();
-        } else {
-          // Even round: Human must decrypt Team 1's code!
-          game.phase = 'DECRYPT';
-          renderAll();
-        }
-      }
-
-      async function submitHumanDecryptGuess() {
-        const guess = uiState.humanDecryptGuess.join('');
-        if (guess.length !== 3) {
-          showToast('Select 3 unique digits (1–4) to decrypt your team\'s code.');
-          return;
-        }
-        const cur = game.current;
-        cur.t1DecryptGuess = guess;
-        cur.t1DecryptReason = 'Guessed by Human.';
-        uiState.error = null;
-        uiState.loading = true;
-        uiState.loadingText = 'Team 2 is decrypting their own code...';
-        renderAll();
-
-        try {
-          const t2Dec = await aiDecryptOwnCode('Team 2', game.team2.words, game.team2.history, cur.t2Clues);
-          cur.t2DecryptGuess = t2Dec.guess;
-          cur.t2DecryptReason = t2Dec.reasoning;
-          finalizeRound();
-        } catch (err) {
-          uiState.loading = false;
-          uiState.error = err.message;
-          renderAll();
-        }
-      }
-
-      async function runAiDecryptsAndFinish() {
-        const cur = game.current;
-        try {
-          const [t1Dec, t2Dec] = await Promise.all([
-            aiDecryptOwnCode('Team 1 (AI Teammate)', game.team1.words, game.team1.history, cur.t1Clues),
-            aiDecryptOwnCode('Team 2', game.team2.words, game.team2.history, cur.t2Clues)
-          ]);
+          // Odd round: AI teammate decrypts Team 1, AI Team 2 decrypts Team 2
+          const t1Dec = aiDecryptOwn(game.team1, cur.t1Clues);
+          const t2Dec = aiDecryptOwn(game.team2, cur.t2Clues);
           cur.t1DecryptGuess = t1Dec.guess;
           cur.t1DecryptReason = t1Dec.reasoning;
           cur.t2DecryptGuess = t2Dec.guess;
           cur.t2DecryptReason = t2Dec.reasoning;
           finalizeRound();
-        } catch (err) {
-          uiState.loading = false;
-          uiState.error = err.message;
+        } else {
+          // Even round: Human decrypts Team 1's code
+          game.phase = 'DECRYPT';
           renderAll();
         }
       }
 
+      function submitHumanDecryptGuess() {
+        const guess = uiState.humanDecryptGuess.join('');
+        if (guess.length !== 3) {
+          showToast('Select 3 unique words/numbers to decrypt your team\'s code.');
+          return;
+        }
+        const cur = game.current;
+        cur.t1DecryptGuess = guess;
+        cur.t1DecryptReason = 'Guessed by Human.';
+
+        const t2Dec = aiDecryptOwn(game.team2, cur.t2Clues);
+        cur.t2DecryptGuess = t2Dec.guess;
+        cur.t2DecryptReason = t2Dec.reasoning;
+
+        finalizeRound();
+      }
+
+      function markCluesUsed(team, code, clueWords) {
+        const digits = code.split('').map(Number);
+        digits.forEach((d, idx) => {
+          const slot = team.slots[d - 1];
+          const cObj = slot.clues.find(c => c.word === clueWords[idx] && !c.used);
+          if (cObj) cObj.used = true;
+        });
+      }
+
       function finalizeRound() {
         const cur = game.current;
-        uiState.loading = false;
 
-        // Evaluate points
         cur.t1Intercepted = cur.t1InterceptGuess === cur.t2Code;
         cur.t2Intercepted = cur.t2InterceptGuess === cur.t1Code;
         cur.t1Miscommunicated = cur.t1DecryptGuess !== cur.t1Code;
@@ -1676,19 +1480,20 @@ Respond ONLY with JSON in this exact format:
         if (cur.t1Miscommunicated) game.team1.miscommunications++;
         if (cur.t2Miscommunicated) game.team2.miscommunications++;
 
-        // Record clues in history under their true numbers
-        const t1Digits = cur.t1Code.split('').map(Number);
-        t1Digits.forEach((d, idx) => {
+        // Mark used clues so they are removed from future dropdowns & AI picks
+        markCluesUsed(game.team1, cur.t1Code, cur.t1Clues);
+        markCluesUsed(game.team2, cur.t2Code, cur.t2Clues);
+
+        // Record clues in public history sheets
+        cur.t1Code.split('').map(Number).forEach((d, idx) => {
           game.team1.history[d].push({ round: game.round, word: cur.t1Clues[idx] });
         });
-        const t2Digits = cur.t2Code.split('').map(Number);
-        t2Digits.forEach((d, idx) => {
+        cur.t2Code.split('').map(Number).forEach((d, idx) => {
           game.team2.history[d].push({ round: game.round, word: cur.t2Clues[idx] });
         });
 
         game.logs.unshift({ ...cur });
 
-        // Check Win / Loss conditions
         const t1WinCond = game.team1.interceptions >= 2 || game.team2.miscommunications >= 2;
         const t2WinCond = game.team2.interceptions >= 2 || game.team1.miscommunications >= 2;
 
@@ -1718,10 +1523,9 @@ Respond ONLY with JSON in this exact format:
           return;
         }
 
-        // Tiebreaker: Net Score = Interceptions - Miscommunications
         const net1 = game.team1.interceptions - game.team1.miscommunications;
         const net2 = game.team2.interceptions - game.team2.miscommunications;
-        const prefix = (t1WinCond && t2WinCond) ? 'Simultaneous finish! ' : `8 rounds completed! `;
+        const prefix = (t1WinCond && t2WinCond) ? 'Simultaneous finish! ' : '8 rounds completed! ';
         if (net1 > net2) {
           game.winner = 'TEAM1';
           game.winReason = `${prefix}Team 1 wins tiebreaker by net score (${net1} vs ${net2}).`;
@@ -1738,12 +1542,8 @@ Respond ONLY with JSON in this exact format:
       // Rendering
       // ---------------------------------------------------------
       function renderAll() {
-        const hasKey = Boolean(settings.apiKey.trim());
-        el.apiBanner.classList.toggle('hidden', hasKey);
-        el.modelBadge.textContent = settings.model || 'z-ai/glm-5.3-flash';
         el.roundPill.textContent = `Round ${game.round} / ${game.maxRounds}`;
 
-        // Scoreboard tokens
         el.t1Int1.classList.toggle('filled', game.team1.interceptions >= 1);
         el.t1Int2.classList.toggle('filled', game.team1.interceptions >= 2);
         el.t1Mis1.classList.toggle('filled', game.team1.miscommunications >= 1);
@@ -1754,55 +1554,23 @@ Respond ONLY with JSON in this exact format:
         el.t2Mis1.classList.toggle('filled', game.team2.miscommunications >= 1);
         el.t2Mis2.classList.toggle('filled', game.team2.miscommunications >= 2);
 
-        renderTeam1Keywords();
-        renderPhaseStepper();
         renderActiveStage();
         renderClueSheets();
         renderRoundLog();
       }
 
-      function renderTeam1Keywords() {
-        const cur = game.current;
-        const highlightDigits = (cur && game.phase === 'CLUE' && cur.isHumanEncryptor)
-          ? cur.t1Code.split('').map(Number)
-          : [];
-
-        el.team1KeywordsGrid.innerHTML = '';
-        game.team1.words.forEach((word, idx) => {
-          const num = idx + 1;
-          const slot = document.createElement('div');
-          slot.className = 'kw-slot' + (highlightDigits.includes(num) ? ' highlighted' : '');
-          slot.innerHTML = `
-            <div class="kw-num">#${num}</div>
-            <div class="kw-word ${uiState.maskWords ? 'masked' : ''}">${escapeHtml(word)}</div>
-          `;
-          el.team1KeywordsGrid.appendChild(slot);
-        });
-        el.toggleMaskBtn.textContent = uiState.maskWords ? 'Show Words' : 'Hide Words';
-      }
-
-      function renderPhaseStepper() {
-        const order = ['CLUE', 'INTERCEPT', 'DECRYPT', 'REVEAL'];
-        const currentIdx = game.phase === 'GAME_OVER' ? 3 : order.indexOf(game.phase);
-        const elems = [el.stepClue, el.stepIntercept, el.stepDecrypt, el.stepReveal];
-        elems.forEach((node, i) => {
-          node.classList.remove('active', 'done');
-          if (i < currentIdx || (game.phase === 'GAME_OVER' && i === 3)) node.classList.add('done');
-          else if (i === currentIdx) node.classList.add('active');
-        });
-      }
-
-      function renderDigitPickerHtml(prefix, guessArr) {
+      function renderDigitPickerHtml(prefix, guessArr, showTeam1Words) {
         return `
           <div class="guess-picker-grid">
             ${[0, 1, 2].map(slotIdx => `
               <div class="guess-slot">
                 <span class="guess-slot-title">Clue ${slotIdx + 1}</span>
-                <div class="digit-btn-group">
+                <div class="digit-btn-group ${showTeam1Words ? 'with-words' : ''}">
                   ${[1, 2, 3, 4].map(d => {
                     const isSelected = guessArr[slotIdx] === d;
                     const usedElsewhere = guessArr.some((val, i) => i !== slotIdx && val === d);
-                    return `<button type="button" class="digit-btn ${isSelected ? 'selected' : ''}" data-picker="${prefix}" data-slot="${slotIdx}" data-digit="${d}" ${usedElsewhere ? 'disabled' : ''}>${d}</button>`;
+                    const wordLabel = showTeam1Words ? `<span class="btn-word-sub">${escapeHtml(game.team1.words[d - 1])}</span>` : '';
+                    return `<button type="button" class="digit-btn ${isSelected ? 'selected' : ''}" data-picker="${prefix}" data-slot="${slotIdx}" data-digit="${d}" ${usedElsewhere ? 'disabled' : ''}>#${d}${wordLabel}</button>`;
                   }).join('')}
                 </div>
               </div>
@@ -1815,69 +1583,47 @@ Respond ONLY with JSON in this exact format:
         const cur = game.current;
         let html = '';
 
-        if (uiState.loading) {
+        if (game.phase === 'CLUE' && cur.isHumanEncryptor) {
+          const digits = cur.t1Code.split('').map(Number);
           html += `
-            <div class="loading-row">
-              <div class="spinner"></div>
-              <span>${escapeHtml(uiState.loadingText || 'Contacting OpenRouter...')}</span>
-            </div>
-          `;
-        }
-
-        if (uiState.error) {
-          html += `
-            <div class="error-box">
-              <span><strong>AI Error:</strong> ${escapeHtml(uiState.error)}</span>
-              <button id="retryStepBtn" class="btn" style="height:28px; font-size:12px;" type="button">Retry</button>
-            </div>
-          `;
-        }
-
-        if (game.phase === 'CLUE') {
-          if (cur.isHumanEncryptor) {
-            const digits = cur.t1Code.split('').map(Number);
-            html += `
-              <h3 class="stage-heading">
-                <span>Your Turn to Encrypt (Team 1)</span>
-                <span class="round-pill" style="color:var(--team1);">Round ${game.round}</span>
-              </h3>
-              <p class="stage-desc">Write 3 clues corresponding to your secret code below. Make them clear enough for your AI teammate, but subtle enough to avoid Team 2's interception.</p>
-              <div class="code-card-row">
-                ${digits.map((d, i) => `
-                  <div class="code-digit-box">
-                    <div class="code-digit-num">${d}</div>
-                    <div class="code-digit-word">${escapeHtml(game.team1.words[d - 1])}</div>
-                  </div>
-                `).join('')}
-              </div>
-              <div class="clue-inputs-grid">
-                ${digits.map((d, i) => `
+            <h3 class="stage-heading">
+              <span>Your Turn to Encrypt (Team 1)</span>
+              <span class="round-pill" style="color:var(--team1);">Round ${game.round}</span>
+            </h3>
+            <div class="clue-inputs-grid">
+              ${digits.map((d, i) => {
+                const slot = game.team1.slots[d - 1];
+                const selectedElsewhere = new Set(uiState.humanClues.filter((val, idx) => idx !== i && val));
+                const available = slot.clues.filter(c => !c.used && !selectedElsewhere.has(c.word));
+                return `
                   <div class="clue-input-card">
                     <div class="clue-input-label">
                       <span>Clue ${i + 1} → #${d}</span>
-                      <span>${escapeHtml(game.team1.words[d - 1])}</span>
+                      <span class="clue-input-word">${escapeHtml(slot.codeWord)}</span>
                     </div>
-                    <input id="clueInput${i}" type="text" placeholder="Enter clue..." autocomplete="off" ${uiState.loading ? 'disabled' : ''} />
+                    <select class="clue-select" data-clue-slot="${i}">
+                      <option value="">Select clue...</option>
+                      ${available.map(c => `
+                        <option value="${escapeHtml(c.word)}" ${uiState.humanClues[i] === c.word ? 'selected' : ''}>
+                          ${escapeHtml(c.word)} (${c.tier})
+                        </option>
+                      `).join('')}
+                    </select>
                   </div>
-                `).join('')}
-              </div>
-              <div style="display:flex; justify-content:flex-end;">
-                <button id="submitCluesBtn" class="btn btn-primary" type="button" ${uiState.loading ? 'disabled' : ''}>Submit Clues</button>
-              </div>
-            `;
-          } else {
-            html += `
-              <h3 class="stage-heading">AI Teammate is Encrypting...</h3>
-              <p class="stage-desc">On even rounds, your AI teammate comes up with 3 clues for Team 1's hidden code so you can try to decode them.</p>
-            `;
-          }
+                `;
+              }).join('')}
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button id="submitCluesBtn" class="btn btn-primary" type="button" ${uiState.humanClues.some(c => !c) ? 'disabled' : ''}>Submit Clues</button>
+            </div>
+          `;
         } else if (game.phase === 'INTERCEPT') {
           html += `
             <h3 class="stage-heading">
               <span>Intercept Team 2's Code</span>
               <span class="round-pill" style="color:var(--team2);">Opponents' Clues</span>
             </h3>
-            <p class="stage-desc">Team 2 gave these 3 clues. Compare them with Team 2's Clue Sheet on the right and guess their 3-digit code!</p>
+            <p class="stage-desc">Pick the number (#1–#4) you think goes with each of Team 2's three clues.</p>
             <div class="clues-display-row">
               ${cur.t2Clues.map((c, i) => `
                 <div class="clue-pill-box t2">
@@ -1893,39 +1639,32 @@ Respond ONLY with JSON in this exact format:
               </div>
               <div class="ai-suggestion-reason">${escapeHtml(cur.t1AiSuggestionReason)}</div>
             </div>
-            ${renderDigitPickerHtml('intercept', uiState.humanInterceptGuess)}
+            ${renderDigitPickerHtml('intercept', uiState.humanInterceptGuess, false)}
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
               <button id="useAiSuggestionBtn" class="btn" type="button">Use AI Suggestion (${cur.t1AiSuggestion})</button>
               <button id="submitInterceptBtn" class="btn btn-primary" type="button" ${uiState.humanInterceptGuess.some(x => x === null) ? 'disabled' : ''}>Lock In Interception Guess</button>
             </div>
           `;
         } else if (game.phase === 'DECRYPT') {
-          if (cur.isHumanEncryptor) {
-            html += `
-              <h3 class="stage-heading">Decrypting Own Codes...</h3>
-              <p class="stage-desc">Your AI teammate is decoding your clues, and Team 2 is decoding theirs.</p>
-            `;
-          } else {
-            html += `
-              <h3 class="stage-heading">
-                <span>Decrypt Your Team's Code</span>
-                <span class="round-pill" style="color:var(--team1);">AI Teammate's Clues</span>
-              </h3>
-              <p class="stage-desc">Your AI teammate gave these 3 clues for one of Team 1's codes. Match them to your 4 secret words!</p>
-              <div class="clues-display-row">
-                ${cur.t1Clues.map((c, i) => `
-                  <div class="clue-pill-box t1">
-                    <div class="clue-pill-idx">CLUE ${i + 1}</div>
-                    <div class="clue-pill-text">${escapeHtml(c)}</div>
-                  </div>
-                `).join('')}
-              </div>
-              ${renderDigitPickerHtml('decrypt', uiState.humanDecryptGuess)}
-              <div style="display:flex; justify-content:flex-end;">
-                <button id="submitDecryptBtn" class="btn btn-primary" type="button" ${uiState.loading || uiState.humanDecryptGuess.some(x => x === null) ? 'disabled' : ''}>Submit Decryption</button>
-              </div>
-            `;
-          }
+          html += `
+            <h3 class="stage-heading">
+              <span>Decrypt Your Team's Code</span>
+              <span class="round-pill" style="color:var(--team1);">AI Teammate's Clues</span>
+            </h3>
+            <p class="stage-desc">Pick the word/number that goes with each of your AI teammate's three clues.</p>
+            <div class="clues-display-row">
+              ${cur.t1Clues.map((c, i) => `
+                <div class="clue-pill-box t1">
+                  <div class="clue-pill-idx">CLUE ${i + 1}</div>
+                  <div class="clue-pill-text">${escapeHtml(c)}</div>
+                </div>
+              `).join('')}
+            </div>
+            ${renderDigitPickerHtml('decrypt', uiState.humanDecryptGuess, true)}
+            <div style="display:flex; justify-content:flex-end;">
+              <button id="submitDecryptBtn" class="btn btn-primary" type="button" ${uiState.humanDecryptGuess.some(x => x === null) ? 'disabled' : ''}>Submit Decryption</button>
+            </div>
+          `;
         } else if (game.phase === 'REVEAL' || game.phase === 'GAME_OVER') {
           if (game.phase === 'GAME_OVER') {
             const boxCls = game.winner === 'TEAM1' ? 'win' : game.winner === 'TEAM2' ? 'loss' : 'tie';
@@ -2025,8 +1764,16 @@ Respond ONLY with JSON in this exact format:
       }
 
       // ---------------------------------------------------------
-      // Event Delegation & Modal Handlers
+      // Event Listeners
       // ---------------------------------------------------------
+      el.activeStage.addEventListener('change', (e) => {
+        const select = e.target.closest('[data-clue-slot]');
+        if (!select) return;
+        const idx = Number(select.dataset.clueSlot);
+        uiState.humanClues[idx] = select.value;
+        renderActiveStage();
+      });
+
       el.activeStage.addEventListener('click', (e) => {
         const pickerBtn = e.target.closest('[data-picker]');
         if (pickerBtn) {
@@ -2041,14 +1788,7 @@ Respond ONLY with JSON in this exact format:
 
         const id = e.target.id;
         if (id === 'submitCluesBtn') {
-          const c0 = document.getElementById('clueInput0')?.value.trim();
-          const c1 = document.getElementById('clueInput1')?.value.trim();
-          const c2 = document.getElementById('clueInput2')?.value.trim();
-          if (!c0 || !c1 || !c2) {
-            showToast('Please enter all 3 clue words.');
-            return;
-          }
-          submitHumanClues(c0, c1, c2);
+          submitHumanClues();
         } else if (id === 'useAiSuggestionBtn') {
           uiState.humanInterceptGuess = game.current.t1AiSuggestion.split('').map(Number);
           renderActiveStage();
@@ -2060,63 +1800,32 @@ Respond ONLY with JSON in this exact format:
           startRound(game.round + 1);
         } else if (id === 'playAgainBtn') {
           startNewGame();
-        } else if (id === 'retryStepBtn') {
-          if (game.phase === 'CLUE') {
-            if (game.current.isHumanEncryptor && game.current.t1Clues) {
-              submitHumanClues(...game.current.t1Clues);
-            } else {
-              runEvenRoundClueGeneration();
-            }
-          } else if (game.phase === 'DECRYPT') {
-            if (game.current.isHumanEncryptor) {
-              runAiDecryptsAndFinish();
-            } else {
-              submitHumanDecryptGuess();
-            }
-          }
         }
-      });
-
-      el.toggleMaskBtn.addEventListener('click', () => {
-        uiState.maskWords = !uiState.maskWords;
-        renderTeam1Keywords();
       });
 
       el.newGameBtn.addEventListener('click', startNewGame);
 
-      // Settings Modal
-      function openSettings() {
-        el.apiKeyInput.value = settings.apiKey || '';
-        el.apiKeyInput.type = 'password';
-        el.toggleKeyBtn.textContent = 'Show';
-        el.modelInput.value = settings.model || 'z-ai/glm-5.3-flash';
-        el.reasoningSelect.value = settings.reasoningEffort || 'low';
-        el.settingsModal.classList.add('open');
-      }
-      function closeSettings() {
-        el.settingsModal.classList.remove('open');
-      }
-
-      el.settingsBtn.addEventListener('click', openSettings);
-      el.bannerSettingsBtn.addEventListener('click', openSettings);
-      el.closeSettingsBtn.addEventListener('click', closeSettings);
-      el.cancelSettingsBtn.addEventListener('click', closeSettings);
-      el.settingsModal.addEventListener('click', (e) => {
-        if (e.target === el.settingsModal) closeSettings();
-      });
-      el.toggleKeyBtn.addEventListener('click', () => {
-        const isPwd = el.apiKeyInput.type === 'password';
-        el.apiKeyInput.type = isPwd ? 'text' : 'password';
-        el.toggleKeyBtn.textContent = isPwd ? 'Hide' : 'Show';
-      });
-      el.saveSettingsBtn.addEventListener('click', () => {
-        settings.apiKey = el.apiKeyInput.value.trim();
-        settings.model = el.modelInput.value.trim() || 'z-ai/glm-5.3-flash';
-        settings.reasoningEffort = el.reasoningSelect.value;
-        saveSettings();
-        closeSettings();
-        renderAll();
-        showToast('Settings saved');
+      // Custom JSON Word Bank Upload
+      el.loadJsonBtn.addEventListener('click', () => el.jsonFileInput.click());
+      el.jsonFileInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!Array.isArray(parsed) || parsed.length < 8 || !parsed.every(a => Array.isArray(a) && a.length >= 4)) {
+              throw new Error('JSON must be an array of at least 8 word arrays (4+ words each).');
+            }
+            wordBank = parsed;
+            startNewGame();
+            showToast(`Loaded ${parsed.length} word arrays!`);
+          } catch (err) {
+            showToast('Invalid JSON: ' + err.message);
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
       });
 
       // Rules Modal
@@ -2128,29 +1837,6 @@ Respond ONLY with JSON in this exact format:
         if (e.target === el.rulesModal) closeRules();
       });
 
-      // AI Log Modal
-      el.aiLogBtn.addEventListener('click', () => {
-        if (!game.aiDebugLogs.length) {
-          el.aiLogBody.innerHTML = '<div style="color:var(--text-dim); font-size:13px;">No AI requests made yet in this game.</div>';
-        } else {
-          el.aiLogBody.innerHTML = game.aiDebugLogs.map(entry => `
-            <div style="display:flex; flex-direction:column; gap:6px; border-bottom:1px solid var(--border); padding-bottom:12px;">
-              <div style="font-size:12px; font-weight:700; color:var(--team1);">Round ${entry.round} · ${escapeHtml(entry.task)} (${escapeHtml(entry.timestamp)})</div>
-              <pre class="log-pre">PROMPT:\n${escapeHtml(entry.prompt)}</pre>
-              <pre class="log-pre">RESPONSE:\n${escapeHtml(entry.response)}</pre>
-            </div>
-          `).join('');
-        }
-        el.aiLogModal.classList.add('open');
-      });
-      const closeAiLog = () => el.aiLogModal.classList.remove('open');
-      el.closeAiLogBtn.addEventListener('click', closeAiLog);
-      el.okAiLogBtn.addEventListener('click', closeAiLog);
-      el.aiLogModal.addEventListener('click', (e) => {
-        if (e.target === el.aiLogModal) closeAiLog();
-      });
-
-      // Start initial game
       startNewGame();
     })();
   </script>
