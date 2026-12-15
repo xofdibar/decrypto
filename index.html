@@ -300,18 +300,11 @@
       flex-direction: column;
       gap: 8px;
     }
-    .clue-input-label {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--team1);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
     .clue-input-word {
+      font-family: var(--mono);
+      font-weight: 700;
       color: #f8fafc;
-      font-size: 13px;
+      font-size: 14px;
       letter-spacing: 0.03em;
     }
     .clue-select {
@@ -332,39 +325,7 @@
       border-color: var(--team1);
     }
 
-    /* Clue Display Pills (when guessing) */
-    .clues-display-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    @media (max-width: 640px) {
-      .clues-display-row { grid-template-columns: 1fr; }
-    }
-
-    .clue-pill-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-    }
-    .clue-pill-box.t1 { border-color: var(--team1-border); }
-    .clue-pill-box.t2 { border-color: var(--team2-border); }
-    .clue-pill-idx {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--text-dim);
-      margin-bottom: 4px;
-    }
-    .clue-pill-text {
-      font-size: 16px;
-      font-weight: 700;
-      color: #f8fafc;
-      word-break: break-word;
-    }
-
-    /* Digit / Word Picker for Guessing */
+    /* Consolidated Digit / Word Picker for Guessing */
     .guess-picker-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -377,16 +338,20 @@
       background: var(--bg-input);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
-      padding: 10px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
-    .guess-slot-title {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
+    .guess-slot.t1 { border-color: var(--team1-border); }
+    .guess-slot.t2 { border-color: var(--team2-border); }
+    .guess-slot-clue {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+      text-align: center;
+      word-break: break-word;
     }
     .digit-btn-group {
       display: grid;
@@ -436,83 +401,6 @@
     .digit-btn:disabled {
       opacity: 0.28;
       cursor: not-allowed;
-    }
-
-    /* AI Suggestion Card */
-    .ai-suggestion {
-      background: rgba(99, 102, 241, 0.1);
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      border-radius: 10px;
-      padding: 11px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .ai-suggestion-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: #a5b4fc;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .ai-suggestion-code {
-      font-family: var(--mono);
-      font-size: 15px;
-      font-weight: 800;
-      color: #f8fafc;
-    }
-    .ai-suggestion-reason {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    /* Reveal Grid */
-    .reveal-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    @media (max-width: 640px) {
-      .reveal-grid { grid-template-columns: 1fr; }
-    }
-    .reveal-card {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .reveal-card.t1 { border-color: var(--team1-border); }
-    .reveal-card.t2 { border-color: var(--team2-border); }
-    .reveal-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-    }
-    .badge-ok {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--green-soft);
-      color: #86efac;
-    }
-    .badge-fail {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--red-soft);
-      color: #fca5a5;
     }
 
     /* Game Over Banner */
@@ -588,15 +476,19 @@
       border: 1px solid var(--border);
       font-size: 12px;
       word-break: break-word;
-      display: flex;
-      justify-content: space-between;
-      gap: 4px;
     }
-    .history-round-tag {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--text-dim);
-      flex-shrink: 0;
+    .history-clue-item.secret-word {
+      font-weight: 700;
+    }
+    .clue-table.t1 .history-clue-item.secret-word {
+      border-color: var(--team1-border);
+      background: var(--team1-soft);
+      color: #f8fafc;
+    }
+    .clue-table.t2 .history-clue-item.secret-word {
+      border-color: var(--team2-border);
+      background: var(--team2-soft);
+      color: #f8fafc;
     }
 
     .round-log-list {
@@ -754,8 +646,7 @@
     <section class="sheets-grid">
       <div class="panel">
         <div class="panel-header">
-          <h2 class="panel-title" style="color:var(--team1);">Team 1 Clue Sheet (Your Team)</h2>
-          <span class="round-pill">Public to AI</span>
+          <h2 class="panel-title" style="color:var(--team1);">Team 1</h2>
         </div>
         <div class="panel-body" style="padding:0;">
           <table class="clue-table t1">
@@ -775,8 +666,7 @@
 
       <div class="panel">
         <div class="panel-header">
-          <h2 class="panel-title" style="color:var(--team2);">Team 2 Clue Sheet (AI Opponents)</h2>
-          <span id="t2RevealStatus" class="round-pill">Words Hidden</span>
+          <h2 class="panel-title" style="color:var(--team2);">Team 2</h2>
         </div>
         <div class="panel-body" style="padding:0;">
           <table class="clue-table t2">
@@ -1024,10 +914,7 @@
         jsonFileInput: document.getElementById('jsonFileInput'),
         rulesBtn: document.getElementById('rulesBtn'),
         activeStage: document.getElementById('activeStage'),
-        t2RevealStatus: document.getElementById('t2RevealStatus'),
-        t2SheetHead: document.getElementById('t2SheetHead'),
         t2SheetBody: document.getElementById('t2SheetBody'),
-        t1SheetHead: document.getElementById('t1SheetHead'),
         t1SheetBody: document.getElementById('t1SheetBody'),
         logCountPill: document.getElementById('logCountPill'),
         roundLogList: document.getElementById('roundLogList'),
@@ -1559,12 +1446,13 @@
         renderRoundLog();
       }
 
-      function renderDigitPickerHtml(prefix, guessArr, showTeam1Words) {
+      function renderDigitPickerHtml(prefix, clues, guessArr, showTeam1Words) {
+        const teamCls = prefix === 'decrypt' ? 't1' : 't2';
         return `
           <div class="guess-picker-grid">
             ${[0, 1, 2].map(slotIdx => `
-              <div class="guess-slot">
-                <span class="guess-slot-title">Clue ${slotIdx + 1}</span>
+              <div class="guess-slot ${teamCls}">
+                <div class="guess-slot-clue">${escapeHtml(clues[slotIdx])}</div>
                 <div class="digit-btn-group ${showTeam1Words ? 'with-words' : ''}">
                   ${[1, 2, 3, 4].map(d => {
                     const isSelected = guessArr[slotIdx] === d;
@@ -1579,6 +1467,16 @@
         `;
       }
 
+      function renderRoundSummaryHtml(r) {
+        return `
+          <div class="round-log-entry">
+            <div class="round-log-head">ROUND ${r.round}</div>
+            <div><strong style="color:var(--team1);">TEAM 1:</strong> ${r.t1Code} [${r.t1Clues.map(escapeHtml).join(', ')}] · Teammate Guess: ${r.t1DecryptGuess} ${r.t1Miscommunicated ? '❌' : '✅'} · Opponent Guess: ${r.t2InterceptGuess} ${r.t2Intercepted ? '✅' : '❌'}</div>
+            <div><strong style="color:var(--team2);">TEAM 2:</strong> ${r.t2Code} [${r.t2Clues.map(escapeHtml).join(', ')}] · Teammate Guess: ${r.t2DecryptGuess} ${r.t2Miscommunicated ? '❌' : '✅'} · Opponent Guess: ${r.t1InterceptGuess} ${r.t1Intercepted ? '✅' : '❌'}</div>
+          </div>
+        `;
+      }
+
       function renderActiveStage() {
         const cur = game.current;
         let html = '';
@@ -1586,10 +1484,7 @@
         if (game.phase === 'CLUE' && cur.isHumanEncryptor) {
           const digits = cur.t1Code.split('').map(Number);
           html += `
-            <h3 class="stage-heading">
-              <span>Your Turn to Encrypt (Team 1)</span>
-              <span class="round-pill" style="color:var(--team1);">Round ${game.round}</span>
-            </h3>
+            <h3 class="stage-heading">Select Clues</h3>
             <div class="clue-inputs-grid">
               ${digits.map((d, i) => {
                 const slot = game.team1.slots[d - 1];
@@ -1597,10 +1492,7 @@
                 const available = slot.clues.filter(c => !c.used && !selectedElsewhere.has(c.word));
                 return `
                   <div class="clue-input-card">
-                    <div class="clue-input-label">
-                      <span>Clue ${i + 1} → #${d}</span>
-                      <span class="clue-input-word">${escapeHtml(slot.codeWord)}</span>
-                    </div>
+                    <div class="clue-input-word">${escapeHtml(slot.codeWord)}</div>
                     <select class="clue-select" data-clue-slot="${i}">
                       <option value="">Select clue...</option>
                       ${available.map(c => `
@@ -1619,48 +1511,19 @@
           `;
         } else if (game.phase === 'INTERCEPT') {
           html += `
-            <h3 class="stage-heading">
-              <span>Intercept Team 2's Code</span>
-              <span class="round-pill" style="color:var(--team2);">Opponents' Clues</span>
-            </h3>
+            <h3 class="stage-heading">Guess Code</h3>
             <p class="stage-desc">Pick the number (#1–#4) you think goes with each of Team 2's three clues.</p>
-            <div class="clues-display-row">
-              ${cur.t2Clues.map((c, i) => `
-                <div class="clue-pill-box t2">
-                  <div class="clue-pill-idx">CLUE ${i + 1}</div>
-                  <div class="clue-pill-text">${escapeHtml(c)}</div>
-                </div>
-              `).join('')}
-            </div>
-            <div class="ai-suggestion">
-              <div class="ai-suggestion-header">
-                <span>AI Teammate's Suggestion</span>
-                <span class="ai-suggestion-code">${cur.t1AiSuggestion.split('').join(' - ')}</span>
-              </div>
-              <div class="ai-suggestion-reason">${escapeHtml(cur.t1AiSuggestionReason)}</div>
-            </div>
-            ${renderDigitPickerHtml('intercept', uiState.humanInterceptGuess, false)}
+            ${renderDigitPickerHtml('intercept', cur.t2Clues, uiState.humanInterceptGuess, false)}
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
               <button id="useAiSuggestionBtn" class="btn" type="button">Use AI Suggestion (${cur.t1AiSuggestion})</button>
-              <button id="submitInterceptBtn" class="btn btn-primary" type="button" ${uiState.humanInterceptGuess.some(x => x === null) ? 'disabled' : ''}>Lock In Interception Guess</button>
+              <button id="submitInterceptBtn" class="btn btn-primary" type="button" ${uiState.humanInterceptGuess.some(x => x === null) ? 'disabled' : ''}>Submit Guess</button>
             </div>
           `;
         } else if (game.phase === 'DECRYPT') {
           html += `
-            <h3 class="stage-heading">
-              <span>Decrypt Your Team's Code</span>
-              <span class="round-pill" style="color:var(--team1);">AI Teammate's Clues</span>
-            </h3>
+            <h3 class="stage-heading">Decrypt Your Team's Code</h3>
             <p class="stage-desc">Pick the word/number that goes with each of your AI teammate's three clues.</p>
-            <div class="clues-display-row">
-              ${cur.t1Clues.map((c, i) => `
-                <div class="clue-pill-box t1">
-                  <div class="clue-pill-idx">CLUE ${i + 1}</div>
-                  <div class="clue-pill-text">${escapeHtml(c)}</div>
-                </div>
-              `).join('')}
-            </div>
-            ${renderDigitPickerHtml('decrypt', uiState.humanDecryptGuess, true)}
+            ${renderDigitPickerHtml('decrypt', cur.t1Clues, uiState.humanDecryptGuess, true)}
             <div style="display:flex; justify-content:flex-end;">
               <button id="submitDecryptBtn" class="btn btn-primary" type="button" ${uiState.humanDecryptGuess.some(x => x === null) ? 'disabled' : ''}>Submit Decryption</button>
             </div>
@@ -1680,38 +1543,7 @@
             `;
           }
 
-          html += `
-            <h3 class="stage-heading">Round ${cur.round} Results</h3>
-            <div class="reveal-grid">
-              <div class="reveal-card t1">
-                <div style="font-weight:700; color:var(--team1); font-size:13px;">TEAM 1 (YOU)</div>
-                <div class="reveal-row"><span>True Code:</span><strong style="font-family:var(--mono);">${cur.t1Code}</strong></div>
-                <div class="reveal-row"><span>Clues:</span><span>${cur.t1Clues.map(escapeHtml).join(', ')}</span></div>
-                <div class="reveal-row">
-                  <span>Team 1 Decrypt (${cur.t1DecryptGuess}):</span>
-                  ${cur.t1Miscommunicated ? '<span class="badge-fail">MISCOMM (+1 ERR)</span>' : '<span class="badge-ok">CORRECT</span>'}
-                </div>
-                <div class="reveal-row">
-                  <span>Team 2 Intercept (${cur.t2InterceptGuess}):</span>
-                  ${cur.t2Intercepted ? '<span class="badge-fail">INTERCEPTED!</span>' : '<span class="badge-ok">SAFE</span>'}
-                </div>
-              </div>
-
-              <div class="reveal-card t2">
-                <div style="font-weight:700; color:var(--team2); font-size:13px;">TEAM 2 (AI)</div>
-                <div class="reveal-row"><span>True Code:</span><strong style="font-family:var(--mono);">${cur.t2Code}</strong></div>
-                <div class="reveal-row"><span>Clues:</span><span>${cur.t2Clues.map(escapeHtml).join(', ')}</span></div>
-                <div class="reveal-row">
-                  <span>Team 2 Decrypt (${cur.t2DecryptGuess}):</span>
-                  ${cur.t2Miscommunicated ? '<span class="badge-fail">MISCOMM (+1 ERR)</span>' : '<span class="badge-ok">CORRECT</span>'}
-                </div>
-                <div class="reveal-row">
-                  <span>Your Intercept (${cur.t1InterceptGuess}):</span>
-                  ${cur.t1Intercepted ? '<span class="badge-ok">INTERCEPT! (+1 INT)</span>' : '<span class="badge-fail">MISSED</span>'}
-                </div>
-              </div>
-            </div>
-          `;
+          html += renderRoundSummaryHtml(cur);
 
           if (game.phase === 'REVEAL') {
             html += `
@@ -1727,24 +1559,25 @@
 
       function renderClueSheets() {
         const showT2Words = game.phase === 'GAME_OVER';
-        el.t2RevealStatus.textContent = showT2Words ? 'Words Revealed!' : 'Words Hidden';
-
-        el.t2SheetHead.innerHTML = [1, 2, 3, 4].map(n =>
-          `<th>#${n}${showT2Words ? ' · ' + escapeHtml(game.team2.words[n - 1]) : ''}</th>`
-        ).join('');
 
         el.t2SheetBody.innerHTML = [1, 2, 3, 4].map(n => {
           const items = game.team2.history[n] || [];
-          return `<td>${items.map(it => `<div class="history-clue-item"><span>${escapeHtml(it.word)}</span><span class="history-round-tag">R${it.round}</span></div>`).join('')}</td>`;
+          const secretEntry = showT2Words
+            ? `<div class="history-clue-item secret-word">${escapeHtml(game.team2.words[n - 1])}</div>`
+            : '';
+          const clueEntries = items
+            .map(it => `<div class="history-clue-item">${escapeHtml(it.word)}</div>`)
+            .join('');
+          return `<td>${secretEntry}${clueEntries}</td>`;
         }).join('');
-
-        el.t1SheetHead.innerHTML = [1, 2, 3, 4].map(n =>
-          `<th>#${n} · ${escapeHtml(game.team1.words[n - 1])}</th>`
-        ).join('');
 
         el.t1SheetBody.innerHTML = [1, 2, 3, 4].map(n => {
           const items = game.team1.history[n] || [];
-          return `<td>${items.map(it => `<div class="history-clue-item"><span>${escapeHtml(it.word)}</span><span class="history-round-tag">R${it.round}</span></div>`).join('')}</td>`;
+          const secretEntry = `<div class="history-clue-item secret-word">${escapeHtml(game.team1.words[n - 1])}</div>`;
+          const clueEntries = items
+            .map(it => `<div class="history-clue-item">${escapeHtml(it.word)}</div>`)
+            .join('');
+          return `<td>${secretEntry}${clueEntries}</td>`;
         }).join('');
       }
 
@@ -1754,13 +1587,7 @@
           el.roundLogList.innerHTML = '<div style="color:var(--text-dim); font-size:13px;">No completed rounds yet.</div>';
           return;
         }
-        el.roundLogList.innerHTML = game.logs.map(r => `
-          <div class="round-log-entry">
-            <div class="round-log-head">ROUND ${r.round} (${r.isHumanEncryptor ? 'You Encrypted' : 'AI Encrypted'})</div>
-            <div><strong style="color:var(--team1);">T1:</strong> ${r.t1Code} [${r.t1Clues.map(escapeHtml).join(', ')}] · Decrypt: ${r.t1DecryptGuess} ${r.t1Miscommunicated ? '❌' : '✅'} · T2 Int: ${r.t2InterceptGuess} ${r.t2Intercepted ? '🎯' : '—'}</div>
-            <div><strong style="color:var(--team2);">T2:</strong> ${r.t2Code} [${r.t2Clues.map(escapeHtml).join(', ')}] · Decrypt: ${r.t2DecryptGuess} ${r.t2Miscommunicated ? '❌' : '✅'} · Your Int: ${r.t1InterceptGuess} ${r.t1Intercepted ? '🎯' : '—'}</div>
-          </div>
-        `).join('');
+        el.roundLogList.innerHTML = game.logs.map(r => renderRoundSummaryHtml(r)).join('');
       }
 
       // ---------------------------------------------------------
