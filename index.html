@@ -554,6 +554,9 @@
       gap: 16px;
       align-items: start;
     }
+    .sheets-grid.single-col {
+      grid-template-columns: 1fr;
+    }
     @media (max-width: 860px) {
       .sheets-grid { grid-template-columns: 1fr; }
     }
@@ -773,8 +776,8 @@
     </section>
 
     <!-- Bottom: Clue Sheets -->
-    <section class="sheets-grid">
-      <div class="panel">
+    <section id="sheetsGrid" class="sheets-grid">
+      <div id="t1SheetPanel" class="panel">
         <div class="panel-header">
           <h2 class="panel-title" style="color:var(--team1);">Team 1</h2>
         </div>
@@ -794,7 +797,7 @@
         </div>
       </div>
 
-      <div class="panel">
+      <div id="t2SheetPanel" class="panel">
         <div class="panel-header">
           <h2 class="panel-title" style="color:var(--team2);">Team 2</h2>
         </div>
@@ -815,18 +818,6 @@
       </div>
     </section>
 
-    <!-- Bottom: Round Log -->
-    <section class="panel">
-      <div class="panel-header">
-        <h2 class="panel-title">Round Log</h2>
-        <span id="logCountPill" class="round-pill">0 rounds</span>
-      </div>
-      <div class="panel-body">
-        <div id="roundLogList" class="round-log-list">
-          <div style="color:var(--text-dim); font-size:13px;">No completed rounds yet.</div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Rules Modal -->
@@ -1044,12 +1035,13 @@
         jsonFileInput: document.getElementById('jsonFileInput'),
         rulesBtn: document.getElementById('rulesBtn'),
         activeStage: document.getElementById('activeStage'),
+        sheetsGrid: document.getElementById('sheetsGrid'),
+        t1SheetPanel: document.getElementById('t1SheetPanel'),
+        t2SheetPanel: document.getElementById('t2SheetPanel'),
         t2SheetHead: document.getElementById('t2SheetHead'),
         t2SheetBody: document.getElementById('t2SheetBody'),
         t1SheetHead: document.getElementById('t1SheetHead'),
         t1SheetBody: document.getElementById('t1SheetBody'),
-        logCountPill: document.getElementById('logCountPill'),
-        roundLogList: document.getElementById('roundLogList'),
         rulesModal: document.getElementById('rulesModal'),
         closeRulesBtn: document.getElementById('closeRulesBtn'),
         okRulesBtn: document.getElementById('okRulesBtn'),
@@ -1575,7 +1567,6 @@
 
         renderActiveStage();
         renderClueSheets();
-        renderRoundLog();
       }
 
       function renderDigitPickerHtml(prefix, guessArr, clues, teamClass, showTeam1Words) {
@@ -1685,22 +1676,35 @@
       }
 
       function renderClueSheets() {
+        const isRoundEnd = game.phase === 'REVEAL' || game.phase === 'GAME_OVER';
+        const showT1Sheet = game.phase === 'CLUE' || game.phase === 'DECRYPT' || isRoundEnd;
+        const showT2Sheet = game.phase === 'INTERCEPT' || isRoundEnd;
         const showT2Words = game.phase === 'GAME_OVER';
+
+        el.t1SheetPanel.style.display = showT1Sheet ? '' : 'none';
+        el.t2SheetPanel.style.display = showT2Sheet ? '' : 'none';
+        el.sheetsGrid.style.display = (showT1Sheet || showT2Sheet) ? '' : 'none';
+        el.sheetsGrid.classList.toggle('single-col', showT1Sheet !== showT2Sheet);
+
         const headers = [1, 2, 3, 4].map(n => `<th>#${n}</th>`).join('');
 
-        el.t2SheetHead.innerHTML = headers;
-        el.t2SheetBody.innerHTML = [1, 2, 3, 4].map(n => {
-          const items = game.team2.history[n] || [];
-          const wordEntry = showT2Words ? `<div class="sheet-code-word">${escapeHtml(game.team2.words[n - 1])}</div>` : '';
-          return `<td>${wordEntry}${items.map(it => `<div class="history-clue-item">${escapeHtml(it.word)}</div>`).join('')}</td>`;
-        }).join('');
+        if (showT2Sheet) {
+          el.t2SheetHead.innerHTML = headers;
+          el.t2SheetBody.innerHTML = [1, 2, 3, 4].map(n => {
+            const items = game.team2.history[n] || [];
+            const wordEntry = showT2Words ? `<div class="sheet-code-word">${escapeHtml(game.team2.words[n - 1])}</div>` : '';
+            return `<td>${wordEntry}${items.map(it => `<div class="history-clue-item">${escapeHtml(it.word)}</div>`).join('')}</td>`;
+          }).join('');
+        }
 
-        el.t1SheetHead.innerHTML = headers;
-        el.t1SheetBody.innerHTML = [1, 2, 3, 4].map(n => {
-          const items = game.team1.history[n] || [];
-          const wordEntry = `<div class="sheet-code-word">${escapeHtml(game.team1.words[n - 1])}</div>`;
-          return `<td>${wordEntry}${items.map(it => `<div class="history-clue-item">${escapeHtml(it.word)}</div>`).join('')}</td>`;
-        }).join('');
+        if (showT1Sheet) {
+          el.t1SheetHead.innerHTML = headers;
+          el.t1SheetBody.innerHTML = [1, 2, 3, 4].map(n => {
+            const items = game.team1.history[n] || [];
+            const wordEntry = `<div class="sheet-code-word">${escapeHtml(game.team1.words[n - 1])}</div>`;
+            return `<td>${wordEntry}${items.map(it => `<div class="history-clue-item">${escapeHtml(it.word)}</div>`).join('')}</td>`;
+          }).join('');
+        }
       }
 
       function renderRoundLogEntry(r) {
@@ -1711,15 +1715,6 @@
             <div><strong style="color:var(--team2);">TEAM 2:</strong> ${r.t2Code} [${r.t2Clues.map(escapeHtml).join(', ')}] · Teammate Guess: ${r.t2DecryptGuess} ${r.t2Miscommunicated ? '❌' : '✅'} · Opponent Guess: ${r.t1InterceptGuess} ${r.t1Intercepted ? '✅' : '❌'}</div>
           </div>
         `;
-      }
-
-      function renderRoundLog() {
-        el.logCountPill.textContent = `${game.logs.length} round${game.logs.length === 1 ? '' : 's'}`;
-        if (game.logs.length === 0) {
-          el.roundLogList.innerHTML = '<div style="color:var(--text-dim); font-size:13px;">No completed rounds yet.</div>';
-          return;
-        }
-        el.roundLogList.innerHTML = game.logs.map(renderRoundLogEntry).join('');
       }
 
       // ---------------------------------------------------------
